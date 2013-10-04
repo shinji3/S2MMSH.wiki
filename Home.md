@@ -1,1 +1,2 @@
-Welcome to the S2MMSH wiki!
+# S2MMSH（STORM）使い方Wiki
+
