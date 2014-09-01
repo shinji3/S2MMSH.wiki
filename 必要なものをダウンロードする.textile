@@ -1,0 +1,21 @@
+・S2MMSH("https://github.com/kikakubu-ksg/S2MMSH/releases":https://github.com/kikakubu-ksg/S2MMSH/releases)  
+# 最新のリリースバージョンをダウンロードする
+# ファイルを解凍する。  
+※動かない場合は.NET Framework 4 入れてね
+"http://www.microsoft.com/ja-jp/download/details.aspx?id=17851　":http://www.microsoft.com/ja-jp/download/details.aspx?id=17851　　
+
+・FFMPEG　　
+# "http://ffmpeg.zeranoe.com/builds/":http://ffmpeg.zeranoe.com/builds/ から最新のバージョン取得  
+OSに合わせて32bitか64bitのStatic版をダウンロードする。  
+# 解凍する。
+binフォルダの中にあるffmpeg.exeが必要なファイル。
+
+・FFMPEGLauncher("http://com.nicovideo.jp/community/co1197025":http://com.nicovideo.jp/community/co1197025)
+# 最新版の置き場URLを見つける
+# リンク先のダウンロードボタンを押下
+こんなのが出るけど気にしない
+
+・SCFH　DSF("http://mosax.sakura.ne.jp/yp4g/fswiki.cgi?page=SCFH+DSF":http://mosax.sakura.ne.jp/yp4g/fswiki.cgi?page=SCFH+DSF)  
+
+
+・Kagamin2("http://kgm.fam.cx/kagami/Kagamin2_2115.zip":http://kgm.fam.cx/kagami/Kagamin2_2115.zip)  
