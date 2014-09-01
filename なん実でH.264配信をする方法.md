@@ -5,3 +5,4 @@
 ・SCFH　DSF(http://mosax.sakura.ne.jp/yp4g/fswiki.cgi?page=SCFH+DSF)  
 ・Kagamin2(http://kgm.fam.cx/kagami/Kagamin2_2115.zip)  
 
+### 必要なものをダウンロードする
