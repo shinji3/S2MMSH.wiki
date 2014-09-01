@@ -1,0 +1,7 @@
+### 用意するもの 
+・S2MMSH(https://github.com/kikakubu-ksg/S2MMSH/releases)  
+・FFMPEG(http://ffmpeg.zeranoe.com/builds/ 等 オススメはhttp://www.sakura-zaka.net/ffmpeg/ に書いてある通りにビルドする方法)  
+・FFMPEGLauncher(http://goo.gl/0nCdBZ)   
+・SCFH　DSF(http://mosax.sakura.ne.jp/yp4g/fswiki.cgi?page=SCFH+DSF)  
+・Kagamin2(http://kgm.fam.cx/kagami/Kagamin2_2115.zip)  
+
