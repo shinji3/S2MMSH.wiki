@@ -6,3 +6,7 @@
 ・Kagamin2(http://kgm.fam.cx/kagami/Kagamin2_2115.zip)  
 
 ### 必要なものをダウンロードする
+・S2MMSH(https://github.com/kikakubu-ksg/S2MMSH/releases)  
+1. 最新のリリースバージョンをダウンロードする
+![](http://ksg.que.jp/s2mmsh/img/01.jpg)
+
