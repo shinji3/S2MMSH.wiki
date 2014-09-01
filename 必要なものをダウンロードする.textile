@@ -1,5 +1,6 @@
 ・S2MMSH("https://github.com/kikakubu-ksg/S2MMSH/releases":https://github.com/kikakubu-ksg/S2MMSH/releases)  
 # 最新のリリースバージョンをダウンロードする
+!https://cloud.githubusercontent.com/assets/3124108/4105784/a2b831ba-31b0-11e4-84f9-ede1ec83db0a.jpg!
 # ファイルを解凍する。  
 ※動かない場合は.NET Framework 4 入れてね
 "http://www.microsoft.com/ja-jp/download/details.aspx?id=17851　":http://www.microsoft.com/ja-jp/download/details.aspx?id=17851　　
@@ -7,13 +8,16 @@
 ・FFMPEG　　
 # "http://ffmpeg.zeranoe.com/builds/":http://ffmpeg.zeranoe.com/builds/ から最新のバージョン取得  
 OSに合わせて32bitか64bitのStatic版をダウンロードする。  
+!https://cloud.githubusercontent.com/assets/3124108/4105783/a2b38de0-31b0-11e4-92e5-b827ccfe48ae.jpg!
 # 解凍する。
 binフォルダの中にあるffmpeg.exeが必要なファイル。
 
 ・FFMPEGLauncher("http://com.nicovideo.jp/community/co1197025":http://com.nicovideo.jp/community/co1197025)
 # 最新版の置き場URLを見つける
+!https://cloud.githubusercontent.com/assets/3124108/4105786/a2be98de-31b0-11e4-8608-051bf54416b7.jpg!
 # リンク先のダウンロードボタンを押下
 こんなのが出るけど気にしない
+!https://cloud.githubusercontent.com/assets/3124108/4105785/a2be389e-31b0-11e4-8747-3f03d11a55e2.jpg!
 
 ・SCFH　DSF("http://mosax.sakura.ne.jp/yp4g/fswiki.cgi?page=SCFH+DSF":http://mosax.sakura.ne.jp/yp4g/fswiki.cgi?page=SCFH+DSF)  
 
