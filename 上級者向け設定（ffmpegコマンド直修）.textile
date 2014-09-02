@@ -1,0 +1,16 @@
+h2. S2MMSHLauncherを使わない場合
+
+TCPを使うやり方だとffmpegが二重起動して無駄なので、S2MMSHにコマンドを直接入力する。
+
+# S2MMSHLauncherからコマンドを拾ってくる
+## S2MMSHLauncherの【FFMPEG】高度な設定タブ→拡張タブを開き、手入力設定で実行するにチェックを入れ、現在のコマンドライン読み込みボタンを押下する
+## ffmpegコマンドが表示されるので、-rtbufsizeの部分から -f flvの手前までをコピーする
+!https://cloud.githubusercontent.com/assets/3124108/4115269/ab602fdc-3275-11e4-856b-0ef578f5edd3.jpg!
+黄色の部分だけコピー
+# S2MMSHをffmpegコマンド直接修正モードにしてコマンドを貼り付ける
+## S2MMSHの上級者向けタブで、ffmpegコマンド直接修正を有効にし、現在のコマンドを貼り付けボタンを押す
+## ffmpegコマンドが表示されるので、先頭と最後の部分を残してさっきコピーした内容を貼り付ける
+!https://cloud.githubusercontent.com/assets/3124108/4115270/ab6449fa-3275-11e4-8820-975d2f1a1661.jpg!
+スペースを入れないとエラーになるので注意
+# あとは同じ
+
