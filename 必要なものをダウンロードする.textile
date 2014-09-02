@@ -21,6 +21,7 @@ binフォルダの中にあるffmpeg.exeが必要なファイル。
 
 ・SCFH　DSF("http://mosax.sakura.ne.jp/yp4g/fswiki.cgi?page=SCFH+DSF":http://mosax.sakura.ne.jp/yp4g/fswiki.cgi?page=SCFH+DSF)  
 # 最新版をダウンロードする
+!https://cloud.githubusercontent.com/assets/3124108/4113949/6a8624ee-325c-11e4-8d59-4d567d1aa0b5.jpg!
 # 解凍したらreadme.txtを見てインストールバッチを実行する。
 普通はinstall64.batを実行すればOK。
 
