@@ -1,0 +1,8 @@
+* PUSH配信する場合
+PUSH配信する場合、基本設定タブのPUSH先アドレスにサーバのアドレスを入力し、PUSH配信を押下すればよい。 
+!https://cloud.githubusercontent.com/assets/3124108/4115514/00d0a94e-3279-11e4-838a-84eef1b42d60.jpg!
+ただし、サーバがKagamin2の場合は音声ストリームがコンテナの先頭にこないとうまくリレーされないため、
+上手くいかない場合はffmpegコマンドのオプションに「-map 0:1 -map 0:0」を指定するとよい。（映像と音声のストリーム位置を入れ替えるオプション）
+!https://cloud.githubusercontent.com/assets/3124108/4115516/01460a68-3279-11e4-91f6-c57c6706f269.jpg!
+
+※Kagamin2以外はwmrelay.plくらいでしか試してないので動作は未検証です。
