@@ -10,7 +10,7 @@ TCPを使うやり方だとffmpegが二重起動して無駄なので、S2MMSH�
 # S2MMSHをffmpegコマンド直接修正モードにしてコマンドを貼り付ける
 ## S2MMSHの上級者向けタブで、ffmpegコマンド直接修正を有効にし、現在のコマンドを貼り付けボタンを押す
 ## ffmpegコマンドが表示されるので、先頭と最後の部分を残してさっきコピーした内容を貼り付ける
-!https://cloud.githubusercontent.com/assets/3124108/4115270/ab6449fa-3275-11e4-8820-975d2f1a1661.jpg!
+!https://cloud.githubusercontent.com/assets/3124108/4115515/01197368-3279-11e4-8d7f-006d54a37cfe.jpg!
 スペースを入れないとエラーになるので注意
 # あとは同じ
 
