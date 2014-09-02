@@ -1,0 +1,17 @@
+* 用意するもの 
+・S2MMSH(https://github.com/kikakubu-ksg/S2MMSH/releases)  
+入力を変換してmmshストリーミングするサーバツール。（エンコードはffmpegがやる）
+・FFMPEG(http://ffmpeg.zeranoe.com/builds/ 等 オススメはhttp://www.sakura-zaka.net/ffmpeg/ に書いてある通りにビルドする方法)  
+統合エンコード／デコードツール。コマンドラインベースなのでWMEなどより敷居は高いが、H.264形式のエンコードが可能。
+・FFMPEGLauncher(http://goo.gl/0nCdBZ)   
+ffmpegのオプション値をGUIで設定するツール。なくてもいいけどffmpegのコマンド生成に便利。
+・SCFH　DSF(http://mosax.sakura.ne.jp/yp4g/fswiki.cgi?page=SCFH+DSF)  
+パソコンの画面をキャプチャしてエンコーダに提供するツール。
+・Kagamin2(http://kgm.fam.cx/kagami/Kagamin2_2115.zip)  
+mmshストリームをリレーするツール。
+
+* "必要なものをダウンロードする":https://github.com/kikakubu-ksg/S2MMSH/wiki/%E5%BF%85%E8%A6%81%E3%81%AA%E3%82%82%E3%81%AE%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B
+
+
+
+
