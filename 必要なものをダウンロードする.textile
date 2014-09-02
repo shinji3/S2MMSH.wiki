@@ -20,6 +20,10 @@ binフォルダの中にあるffmpeg.exeが必要なファイル。
 !https://cloud.githubusercontent.com/assets/3124108/4105785/a2be389e-31b0-11e4-8747-3f03d11a55e2.jpg!
 
 ・SCFH　DSF("http://mosax.sakura.ne.jp/yp4g/fswiki.cgi?page=SCFH+DSF":http://mosax.sakura.ne.jp/yp4g/fswiki.cgi?page=SCFH+DSF)  
-
+# 最新版をダウンロードする
+# 解凍したらreadme.txtを見てインストールバッチを実行する。
+普通はinstall64.batを実行すればOK。
 
 ・Kagamin2("http://kgm.fam.cx/kagami/Kagamin2_2115.zip":http://kgm.fam.cx/kagami/Kagamin2_2115.zip)  
+# ダウンロードする
+# 使い方は割愛。
