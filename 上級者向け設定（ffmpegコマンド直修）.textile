@@ -1,6 +1,6 @@
-h2. S2MMSHLauncherを使わない場合
+h2. S2MMSHLauncherを使わない
 
-TCPを使うやり方だとffmpegが二重起動して無駄なので、S2MMSHにコマンドを直接入力する。
+h6. TCPを使うやり方だとffmpegが二重起動して無駄なので、S2MMSHにコマンドを直接入力する。
 
 # S2MMSHLauncherからコマンドを拾ってくる
 ## S2MMSHLauncherの【FFMPEG】高度な設定タブ→拡張タブを開き、手入力設定で実行するにチェックを入れ、現在のコマンドライン読み込みボタンを押下する
