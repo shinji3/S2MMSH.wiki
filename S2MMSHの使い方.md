@@ -30,8 +30,8 @@ S2MMSHのPULL接続ボタンを押した後にffmpegのコマンドが書いたb
 理由はちゃんとフレームレートが出ているか確認出来ないのと、  
 ffmpegをキーボードのQで終了出来ないのでDirectShowが開放できないためです
 
-ffmpegで以下のコマンドは必ず入れること、  
-入れないと再生出来なかったり表示がバグることが有ります  
+**ffmpegで以下のコマンドは必ず入れること、**  
+**入れないと再生出来なかったり表示がバグることが有ります**  
 
 mpeg4の場合  
 -thread_type -slice -flags +global_header
@@ -39,8 +39,8 @@ mpeg4の場合
 libxvidの場合  
 -vtag M4S2 -flags -global_header
 
-ffmpegで以下のコマンドは必ず入れないこと、  
-入れるとWMP11以下で再生出来ないです  
+**ffmpegで以下のコマンドは必ず入れないこと、**  
+**入れるとWMP11以下で再生出来ないです**  
 
 mpeg4の場合  
 Bフレーム(-bf 16 -b_strategy 1)とQpel(-flags +qpel)
