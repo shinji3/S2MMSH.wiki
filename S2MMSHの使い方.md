@@ -1,2 +1,20 @@
+## 必要なものをダウンロード
+
+S2MMSHはココからダウンロードをして下さい  
+https://github.com/shinji3/S2MMSH/releases
+
 ffmpegはココからダウンロードをして下さい  
 http://ffmpeg.zeranoe.com/builds/
+
+## 初期設定
+
+ffmpegパスの右側にある参照ボタンを押してffmpeg.exeを指定して下さい  
+入力ストリームをtcp://127.0.0.1:6665?listenにして下さい。配信ポートを8080にして下さい
+ffmpegのbatファイルを作成して下のようなコマンドを書き込んで下さい  
+※動画デバイスと音声デバイスは自分にあったものを入力して下さい
+
+mpeg4版  
+ffmpeg -re -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -thread_type -slice -b:v 800k -g 300 -c:a libmp3lame -abr 1 -b:a 128k -f asf tcp://127.0.0.1:6665
+
+libxvid版  
+ffmpeg -re -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header -b:v 800k -g 300 -c:a libmp3lame -abr 1 -b:a 128k -f asf tcp://127.0.0.1:6665
