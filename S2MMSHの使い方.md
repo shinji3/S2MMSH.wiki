@@ -6,6 +6,9 @@ https://github.com/shinji3/S2MMSH/releases
 ffmpegはココからダウンロードをして下さい  
 http://ffmpeg.zeranoe.com/builds/
 
+SCFFはココからダウンロードをして下さい※デスクトップをキャプチャする場合  
+https://github.com/Alalf/SCFF-DirectShow-Filter
+
 ## 初期設定
 
 ffmpegパスの右側にある参照ボタンを押してffmpeg.exeを指定して下さい  
