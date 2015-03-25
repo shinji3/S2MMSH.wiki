@@ -44,5 +44,6 @@ mpeg4の場合
 Bフレーム(-bf 16 -b_strategy 1)とQpel(-flags +qpel)
 
 libxvidの場合  
-Bフレーム(-bf 2)とQpel(-flags +qpel)とGMC(-flags +gmcか-gmc 1)とMPEG Quantization(-mpeg_quant 1)
+Bフレーム(-bf 2)とQpel(-flags +qpel)と  
+GMC(-flags +gmcか-gmc 1)とMPEG Quantization(-mpeg_quant 1)
 
