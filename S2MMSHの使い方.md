@@ -24,3 +24,7 @@ ffmpeg -re -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス
 S2MMSHのPULL接続ボタンを押した後にffmpegのコマンドが書いたbatを動かして下さい    
 あとは http://localhost:8080/ のURLを使ってPeerCastでWMV配信が出来ます
 
+## 注意する点
+
+上級者向けのタブにあるffmpegコマンド直接修正はお勧めしません  
+理由はちゃんとFPSが出ているか確認出来ないのとffmpegをキーボードのQで終了出来ないのでDirectShowが開放できないためです  
