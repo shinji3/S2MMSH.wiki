@@ -76,3 +76,16 @@ ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video
 
 libxvid配信設定の例  
 ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -b:v 800k -g 300 -trellis 1 -me_method full -mbd rd -variance_aq 1 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf tcp://127.0.0.1:6665
+
+## 参考になるコマンドとURL
+
+ffmpegのエンコーダーのドキュメントを出力させる方法  
+ffmpeg -h encoder=mpeg4 > mpeg4.txt  
+ffmpeg -h encoder=libxvid > libxvid.txt  
+ffmpeg -h encoder=libmp3lame > libmp3lame.txt
+
+libxvidのオプションはここを参考にして下さい。※mpeg4でも使えるオプションが有ります  
+https://www.ffmpeg.org/ffmpeg-codecs.html#libxvid
+
+libmp3lameのオプションはここを参考にして下さい  
+https://www.ffmpeg.org/ffmpeg-codecs.html#libmp3lame-1
