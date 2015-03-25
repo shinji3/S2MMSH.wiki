@@ -14,7 +14,13 @@ ffmpegのbatファイルを作成して下のようなコマンドを書き込�
 ※動画デバイスと音声デバイスは自分にあったものを入力して下さい
 
 mpeg4版  
-ffmpeg -re -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -thread_type -slice -b:v 800k -g 300 -c:a libmp3lame -abr 1 -b:a 128k -f asf tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -thread_type -slice -flags +global_header -b:v 800k -g 300 -c:a libmp3lame -abr 1 -b:a 128k -f asf tcp://127.0.0.1:6665
 
 libxvid版  
 ffmpeg -re -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header -b:v 800k -g 300 -c:a libmp3lame -abr 1 -b:a 128k -f asf tcp://127.0.0.1:6665
+
+## 配信の仕方
+
+S2MMSHのPULL接続ボタンを押した後にffmpegのコマンドが書いたbatを動かして下さい    
+あとは http://localhost:8080/ のURLを使ってPeerCastでWMV配信が出来ます
+
