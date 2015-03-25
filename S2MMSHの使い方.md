@@ -49,3 +49,15 @@ libxvidの場合
 Bフレーム(-bf 2)とQpel(-flags +qpel)と  
 GMC(-flags +gmcか-gmc 1)とMPEG Quantization(-mpeg_quant 1)
 
+## 自分の配信がWMP11以下で再生できるか確認する方法
+
+配信を始めたらffmpegに同封してあるffprobeに以下のようなコマンドを打つ  
+ffprobe mmsh://localhost:8080/
+
+WMP11以下で再生できる例  
+Video: mpeg4 (Simple Profile) (M4S2 / 0x3253344D)
+
+WMP11以下で再生できない例  
+Video: mpeg4 (Simple Profile) (xvid / 0x64697678)  
+Video: mpeg4 (Advanced Simple Profile) (M4S2 / 0x3253344D)  
+Video: mpeg4 (Advanced Simple Profile) (xvid / 0x64697678)
