@@ -83,7 +83,7 @@ ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video
 libxvid配信設定の例  
 ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -b:v 800k -g 300 -trellis 1 -me_method full -mbd rd -variance_aq 1 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf tcp://127.0.0.1:6665
 
-上記の例はオプションを必要以上に入れたものなので実用的な速度が出ません。
+上記の例はオプションを必要以上に入れたものなので実用的な速度が出ません  
 下記の例は実用的な速度が出る配信設定の例です。
 
 mpeg4配信設定の例  
