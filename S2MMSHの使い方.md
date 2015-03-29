@@ -177,3 +177,6 @@ interleave  on;をnginx.confに追加したら失敗することが無くなり�
 
 配信手順は  
 nginxを起動 -> OBSで配信 -> S2MMSHでPULL接続ボタンを押す -> ffmpegのbatを起動 -> Peercastで配信
+
+データの流れは  
+OBS -> nginx -> ffmpeg -> S2MMSH -> Peercast
