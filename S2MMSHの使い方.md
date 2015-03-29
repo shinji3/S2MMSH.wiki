@@ -109,3 +109,49 @@ https://www.ffmpeg.org/ffmpeg-codecs.html#libxvid
 
 libmp3lameのオプションはここを参考にして下さい  
 https://www.ffmpeg.org/ffmpeg-codecs.html#libmp3lame-1
+
+## OBSで配信する時の提案
+
+S2MMSHでOBSを使ってWMV配信をする使い方をする人が多いそうです  
+私もしてみましたが色々と不満な所もありましたがある程度は解決出来ました
+
+一番の不満な所は配信まで面倒な所です　　
+OBSのPUSH先をPeercastStationにしていたのですが  
+配信するたびにFLV配信の設定をしなければいけなかったので面倒でした  
+それではFlazrDumperを使ってみてはどうだろうと試して見たのですが  
+これは面倒じゃないけれどビットレートが増えるほど重くなるので止めた方が良いでしょう
+
+じゃあどうすれば良いのかと言うとnginxを使えば解決出来ました  
+これはWindowsで使えて設定も難しくなく軽いのでお勧めです
+
+nginxはココからダウンロードをして下さい※nginxと書いてある最新のファイルをダウンロードして下さい  
+http://nginx-win.ecsds.eu/
+
+nginxのconfフォルダの中にnginx.confを作成して入れてください  
+下のコードはnginxの中身です
+
+    worker_processes  1;
+    
+    events {
+        worker_connections  1024;
+    }
+    
+    rtmp {
+        server {
+            listen  8888;
+            chunk_size  4096;
+    
+            application live {
+                live  on;
+                record  off;
+            }
+        }
+    }
+
+設定が終わったらnginxをダブルクリックで起動させます  
+※コマンドプロンプトで起動させるとコマンドプロンプトのウィンドウが残ります
+
+OBSの放送設定は  
+サーバー：rtmp://127.0.0.1:8888/live  
+プレイパス/ストリームキー：livestream  
+
