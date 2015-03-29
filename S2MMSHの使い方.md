@@ -110,7 +110,7 @@ https://www.ffmpeg.org/ffmpeg-codecs.html#libxvid
 libmp3lameのオプションはここを参考にして下さい  
 https://www.ffmpeg.org/ffmpeg-codecs.html#libmp3lame-1
 
-## OBSで配信する時の提案
+## OBSで配信する時の設定
 
 S2MMSHでOBSを使ってWMV配信をする使い方をする人が多いそうです  
 私もしてみましたが色々と不満な所もありましたがある程度は解決出来ました
