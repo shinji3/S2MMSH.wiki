@@ -47,7 +47,7 @@ libxvidの場合
 -vtag M4S2 -flags -global_header
 
 ### ffmpegで以下のコマンドは必ず入れないこと
-入れるとWMP11以下で再生出来ないです
+入れると(Advanced Simple Profile)になりWMP11以下で再生出来ないです
 
 mpeg4の場合  
 Bフレーム(-bf 16 -b_strategy 1)とQpel(-flags +qpel)
