@@ -169,7 +169,7 @@ x264のプリセットはultrafastを指定して下さい
 qp=0はロスレス(無劣化)でultrafastはCPU負荷を下げるためです  
 画質よりもCPU負荷を下げたい場合はQuick SyncかNvidia NVENCを使用して下さい
 
-ffmpegのコマンドのbatファイルの中身は  
+ffmpegのコマンドのbatファイルの中身は
 
 mpeg4版  
 ffmpeg -i rtmp://127.0.0.1:8888/live/livestream -c:v mpeg4 -thread_type -slice -flags +global_header -b:v 800k -g 300 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
