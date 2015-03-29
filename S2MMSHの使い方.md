@@ -128,7 +128,7 @@ nginxはココからダウンロードをして下さい※nginxと書いてあ�
 http://nginx-win.ecsds.eu/
 
 nginxのconfフォルダの中にnginx.confを作成して入れてください  
-下のコードはnginxの中身です
+下のコードはnginx.confの中身です
 
     worker_processes  1;
     
