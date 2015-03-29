@@ -115,7 +115,7 @@ https://www.ffmpeg.org/ffmpeg-codecs.html#libmp3lame-1
 S2MMSHでOBSを使ってWMV配信をする使い方をする人が多いそうです  
 私もしてみましたが色々と不満な所もありましたがある程度は解決出来ました
 
-一番の不満な所は配信まで面倒な所です　　
+一番の不満な所は配信まで面倒な所です  
 OBSのPUSH先をPeercastStationにしていたのですが  
 配信するたびにFLV配信の設定をしなければいけなかったので面倒でした  
 それではFlazrDumperを使ってみてはどうだろうと試して見たのですが  
