@@ -124,7 +124,7 @@ OBSのPUSH先をPeercastStationにしていたのですが
 じゃあどうすれば良いのかと言うとnginxを使えば解決出来ました  
 これはWindowsで使えて設定も難しくなく軽いのでお勧めです
 
-nginxはココからダウンロードをして下さい※nginxと書いてある最新のファイルをダウンロードして下さい  
+nginxはココからダウンロードをして下さい※「nginx 1.7.数字.数字 Gryphon」と書いてある最新のファイルをダウンロードして下さい  
 http://nginx-win.ecsds.eu/
 
 nginxのconfフォルダの中にnginx.confを作成して入れてください  
