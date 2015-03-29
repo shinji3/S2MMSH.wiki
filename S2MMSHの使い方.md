@@ -144,6 +144,7 @@ nginxのconfフォルダの中にnginx.confを作成して入れてください
             application live {
                 live  on;
                 record  off;
+                interleave  on;
             }
         }
     }
@@ -173,6 +174,3 @@ ffmpeg -i rtmp://127.0.0.1:8888/live/livestream -c:v mpeg4 -thread_type -slice -
 
 配信手順は  
 nginxを起動 -> OBSで配信 -> S2MMSHでPULL接続ボタンを押す -> ffmpegのbatを起動 -> Peercastで配信
-
-ffmpegのbatを起動しても「RTMP_ReadPacket, failed to read RTMP packet header」が出て失敗することもありますが  
-そういう時はもう一度、S2MMSHでPULL接続ボタンを押してffmpegのbatを起動させて失敗しなければ配信が出来ます
