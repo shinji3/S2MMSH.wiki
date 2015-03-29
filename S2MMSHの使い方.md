@@ -16,7 +16,7 @@ ffmpegパスの右側にある参照ボタンを押してffmpeg.exeを指定し�
 ffmpegのbatファイルを作成して下のようなコマンドを書き込んで下さい
 
 mpeg4版  
-ffmpeg -re -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -thread_type -slice -flags +global_header -b:v 800k -g 300 -c:a libmp3lame -abr 1 -b:a 128k -f -map 0:a -map 0:v asf tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -thread_type -slice -flags +global_header -b:v 800k -g 300 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 libxvid版  
 ffmpeg -re -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header -b:v 800k -g 300 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
