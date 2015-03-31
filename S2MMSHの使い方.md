@@ -56,6 +56,8 @@ libxvidの場合
 Bフレーム(-bf 2)とQpel(-flags +qpel)と  
 GMC(-flags +gmcか-gmc 1)とMPEG Quantization(-mpeg_quant 1)
 
+mpeg4の場合はGMCが使えますが経験上使うと重くなり画質も悪くなるのでオススメしません
+
 ## WMP11以下(XPとVista)で再生可能か確認する方法
 
 配信を始めたらffmpegに同封してあるffprobeに以下のようなコマンドを打つ  
