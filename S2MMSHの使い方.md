@@ -78,7 +78,7 @@ https://www.modern.ie/ja-jp/virtualization-tools
 以下の配信設定例はオプションを必要以上入れたものなので参考にして下さい
 
 mpeg4配信設定の例  
-ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -flags +global_header+mv4+aic+gmc -b:v 800k -g 300 -trellis 1 -me_method epzs -mbd rd -cmp 2 -subcmp 2 -last_pred 4 -mpeg_quant 1 -mpv_flags +skip_rd+qp_rd+cbp_rd+mv0 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -flags +global_header+mv4+aic+gmc -b:v 800k -g 300 -trellis 1 -me_method epzs -mbd rd -cmp 2 -subcmp 2 -last_pred 3 -mpeg_quant 1 -mpv_flags +skip_rd+qp_rd+cbp_rd+mv0 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 libxvid配信設定の例  
 ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -b:v 800k -g 300 -trellis 1 -me_method full -mbd rd -variance_aq 1 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
