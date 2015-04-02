@@ -81,7 +81,7 @@ https://www.modern.ie/ja-jp/virtualization-tools
 ## mpeg4とlibxvidの違い
 
 mpeg4はマルチスレッドなので速いlibxvidはシングルスレッドなので遅い  
-低ビットレートの時にブロックノイズがmpeg4は出やすいlibxvidは出にくい  
+ビットレートが足りない時にブロックノイズがmpeg4は出やすいlibxvidは出にくい  
 なのでmpeg4は高ビットレート配信向けlibxvidは低ビットレート配信向け
 
 ## 配信設定の例
