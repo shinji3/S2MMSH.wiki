@@ -78,6 +78,12 @@ Video: mpeg4 (Advanced Simple Profile) (xvid / 0x64697678)
 実際に再生して見ないと安心できない人は仮想マシンで試して見ましょう※無料です  
 https://www.modern.ie/ja-jp/virtualization-tools
 
+## mpeg4とlibxvidの違い
+
+mpeg4はマルチスレッドなので速いlibxvidはシングルスレッドなので遅い  
+低ビットレートの時にブロックノイズがmpeg4は出やすいlibxvidは出にくい  
+なのでmpeg4は高ビットレート配信向けlibxvidは低ビットレート配信向け
+
 ## 配信設定の例
 
 初期設定に書いてある配信設定例はオプションを必要最低限入れたのものです  
