@@ -25,6 +25,9 @@ ffmpeg -re -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス
 ffmpegで使えるデバイスの一覧を出力させるコマンドです  
 ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 
+※動画のビットレートは-b:vと-maxrateと-bufsizeで指定してください  
+-maxrateは-b:vと同じ値にして下さい。-bufsizeは-maxrateの倍の値にして下さい。
+
 ## 配信の仕方
 
 S2MMSHのPULL接続ボタンを押した後にffmpegのコマンドが書いたbatを動かして下さい    
