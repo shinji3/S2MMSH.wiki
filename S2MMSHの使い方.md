@@ -26,7 +26,7 @@ ffmpegで使えるデバイスの一覧を出力させるコマンドです
 ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 
 ※動画のビットレートは-b:vと-maxrateと-bufsizeで指定してください  
--maxrateは-b:vと同じ値にして下さい。-bufsizeは-maxrateの倍の値にして下さい。
+-b:vは平均ビットレートを指定します。-maxrateは最大ビットレートを指定します。-bufsizeは-maxrateの倍の値を指定します。
 
 ## 配信の仕方
 
