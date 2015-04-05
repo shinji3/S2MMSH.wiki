@@ -85,7 +85,7 @@ https://www.modern.ie/ja-jp/virtualization-tools
 
 mpeg4はマルチスレッドなのでシングルスレッドのlibxvidよりも速いですが  
 mpeg4はビットレートが足りない時にブロックノイズが出やすいのでlibxvidを使うのが良いです  
-mpeg4は高ビットレートかVBR(-q:v)で配信する時に使えると思います
+mpeg4は高ビットレートで配信する時に使えると思います
 
 ## 配信設定の例
 
