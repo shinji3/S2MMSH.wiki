@@ -25,8 +25,9 @@ ffmpeg -re -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス
 ffmpegで使えるデバイスの一覧を出力させるコマンドです  
 ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 
-※動画のビットレートは-b:vと-maxrateと-bufsizeで指定してください  
--b:vは平均ビットレートを指定します。-maxrateは最大ビットレートを指定します。-bufsizeは-maxrateの倍の値を指定します。
+※動画のビットレートの指定方法  
+-b:vは平均ビットレートを指定します。-maxrateと-bufsizeはmpeg4のみ使えます。  
+-maxrateは最大ビットレートを指定します。-bufsizeは-maxrateの倍の値を指定します。
 
 ## 配信の仕方
 
