@@ -28,6 +28,8 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 ※動画のビットレートの指定方法  
 -b:vは平均ビットレートを指定します。-maxrateと-bufsizeはmpeg4のみ使えます。  
 -maxrateは最大ビットレートを指定します。-bufsizeは-maxrateの倍の値を指定します。  
+
+※-maxrateと-bufsizeの例
 -b:v 800k -maxrate 1600k -bufsize 3200k
 
 ## 配信の仕方
