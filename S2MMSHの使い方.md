@@ -105,7 +105,7 @@ mpeg4はlibxvidと違って最大ビットレートを指定出来るので制�
 spp以外にもusppとfsppとpp7とppがある
 
 -vfは並び順に実行されるので並び方に注意しましょう  
--vf smartblur,pp,hqdn3dの並び順が良いらしい
+-vf smartblur,spp,hqdn3dの並び順が良いらしい
 
 libxvid配信設定の例  
 ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -b:v 800k -g 300 -trellis 1 -me_method full -mbd rd -variance_aq 1 -vf spp,hqdn3d -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
