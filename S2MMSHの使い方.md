@@ -142,6 +142,9 @@ https://www.ffmpeg.org/ffmpeg-codecs.html#libmp3lame-1
 -vfのオプションはここを参考にして下さい  
 https://ffmpeg.org/ffmpeg-filters.html
 
+解像度の一覧が書いています。解像度は縦横とも16で割り切れる数字にしましょう
+https://lunatilia.wordpress.com/knowledge/
+
 ## OBSで配信する時の設定
 
 S2MMSHでOBSを使ってWMV配信をする使い方をする人が多いそうです  
