@@ -106,7 +106,7 @@ mpeg4はlibxvidと違って最大ビットレートを指定出来るので制�
 pp=fa 高速設定  
 pp=ac ハイクオリティ設定  
 pp=de デフォルト設定  
-pp以外にもsppとusppとfsppとpp7とppがある
+pp以外にもsppとusppとfsppとpp7がある
 
 -vfは並び順に実行されるので並び方に注意しましょう  
 -vf smartblur,pp,hqdn3dの並び順が良いらしい
