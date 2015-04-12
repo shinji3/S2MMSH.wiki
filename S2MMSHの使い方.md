@@ -30,7 +30,7 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 -maxrateは最大ビットレートを指定します。-bufsizeは-maxrateの倍の値を指定します。  
 
 ※-maxrateと-bufsizeの例  
--b:v 800k -maxrate 1600k -bufsize 3200k
+-b:v 800k -maxrate 800k -bufsize 1600k
 
 ## 配信の仕方
 
