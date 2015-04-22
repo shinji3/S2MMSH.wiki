@@ -92,6 +92,20 @@ mpeg4はビットレートが足りない時にlibxvidよりブロックノイ�
 mpeg4はlibxvidと違って最大ビットレートを指定出来るので制限しやすいです  
 mpeg4はlibxvidよりもffmpegが強制終了しにくいです
 
+## 最適な解像度について
+
+解像度の一覧が書いています。解像度は縦横とも16で割り切れる数値にしましょう  
+https://lunatilia.wordpress.com/knowledge/
+
+解像度は縦横とも16で割り切れる数値じゃないと画質が悪くなります。理由は下記にURLに書いてます  
+http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpeg4#df8b8b84
+
+低いビットレートで解像度を上げすぎると、よく動く場面でブロックノイズが出ます  
+動画のビットレートが1000kbpsでフレームレートが30fpsなら最適な解像度は  
+アスペクト比が4:3の場合は640x480  
+アスペクト比が16:9の場合は768x432  
+が大体の目安です
+
 ## 配信設定の例
 
 初期設定に書いてある配信設定例はオプションを必要最低限入れたのものです  
@@ -118,20 +132,6 @@ ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video
 
 -vfは並び順に実行されるので並び方に注意しましょう  
 -vf smartblur,hqdn3dの並び順が良いらしい
-
-### 最適な解像度について
-
-解像度の一覧が書いています。解像度は縦横とも16で割り切れる数値にしましょう  
-https://lunatilia.wordpress.com/knowledge/
-
-解像度は縦横とも16で割り切れる数値じゃないと画質が悪くなります。理由は下記にURLに書いてます  
-http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpeg4#df8b8b84
-
-低いビットレートで解像度を上げすぎると、よく動く場面でブロックノイズが出ます  
-動画のビットレートが1000kbpsでフレームレートが30fpsなら最適な解像度は  
-アスペクト比が4:3の場合は640x480  
-アスペクト比が16:9の場合は768x432  
-が大体の目安です
 
 ## なんでも実況Vで配信する時の注意点
 
