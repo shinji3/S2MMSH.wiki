@@ -16,10 +16,10 @@ ffmpegパスの右側にある参照ボタンを押してffmpeg.exeを指定し�
 ffmpegのbatファイルを作成して下のようなコマンドを書き込んで下さい
 
 libxvid版  
-ffmpeg -re -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header -b:v 800k -g 300 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header -b:v 1000k -g 300 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 mpeg4版  
-ffmpeg -re -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header -b:v 800k -g 300 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header -b:v 1000k -g 300 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 ※動画デバイスと音声デバイスは自分にあったものを入力して下さい  
 ffmpegで使えるデバイスの一覧を出力させるコマンドです  
@@ -30,7 +30,7 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 -maxrateは最大ビットレートを指定します。-bufsizeは-maxrateの倍の値を指定します。  
 
 ※-maxrateと-bufsizeの例  
--b:v 800k -maxrate 800k -bufsize 1600k
+-b:v 1000k -maxrate 1000k -bufsize 2000k
 
 ## 配信の仕方
 
@@ -106,18 +106,18 @@ mpeg4はlibxvidよりもffmpegが強制終了しにくいです
 -vf smartblur,hqdn3dの並び順が良いらしい
 
 libxvid配信設定の例  
-ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -b:v 800k -g 300 -trellis 1 -me_method full -mbd rd -variance_aq 1 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -b:v 1000k -g 300 -trellis 1 -me_method full -mbd rd -variance_aq 1 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 mpeg4配信設定の例  
-ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -b:v 800k -g 300 -trellis 1 -me_method epzs -mbd rd -cmp 2 -subcmp 2 -precmp 2 -dia_size 2 -pre_dia_size 2 -preme 2 -last_pred 3 -quantizer_noise_shaping 2 -mpv_flags +skip_rd+qp_rd+cbp_rd+mv0 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -b:v 1000k -g 300 -trellis 1 -me_method epzs -mbd rd -cmp 2 -subcmp 2 -precmp 2 -dia_size 2 -pre_dia_size 2 -preme 2 -last_pred 3 -quantizer_noise_shaping 2 -mpv_flags +skip_rd+qp_rd+cbp_rd+mv0 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 上記の例で重い場合は下記の例を試してみて下さい。下記の例は作者のオススメ設定です
 
 libxvid配信設定の例  
-ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -b:v 800k -g 300 -trellis 1 -me_method full -mbd bits -variance_aq 1 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -b:v 1000k -g 300 -trellis 1 -me_method full -mbd bits -variance_aq 1 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 mpeg4配信設定の例  
-ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -b:v 800k -g 300 -trellis 1 -me_method epzs -mbd rd -cmp 2 -subcmp 2 -precmp 2 -dia_size 2 -pre_dia_size 2 -preme 2 -last_pred 3 -mpv_flags +skip_rd+cbp_rd+mv0 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -b:v 1000k -g 300 -trellis 1 -me_method epzs -mbd rd -cmp 2 -subcmp 2 -precmp 2 -dia_size 2 -pre_dia_size 2 -preme 2 -last_pred 3 -mpv_flags +skip_rd+cbp_rd+mv0 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 ## なんでも実況Vで配信する時の注意点
 
@@ -207,10 +207,10 @@ qp=0はロスレス(無劣化)でultrafastはCPU負荷を下げるためです
 ffmpegのコマンドのbatファイルの中身は
 
 libxvid版  
-ffmpeg -i rtmp://127.0.0.1:8888/live/livestream -c:v libxvid -vtag M4S2 -flags -global_header -b:v 800k -g 300 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -i rtmp://127.0.0.1:8888/live/livestream -c:v libxvid -vtag M4S2 -flags -global_header -b:v 1000k -g 300 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 mpeg4版  
-ffmpeg -i rtmp://127.0.0.1:8888/live/livestream -c:v mpeg4 -vtag M4S2 -flags +global_header -b:v 800k -g 300 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -i rtmp://127.0.0.1:8888/live/livestream -c:v mpeg4 -vtag M4S2 -flags +global_header -b:v 1000k -g 300 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 ffmpegのbatを起動させるときによく失敗したのですが、  
 interleave  on;をnginx.confに追加したら失敗することが無くなりました
