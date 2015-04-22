@@ -97,14 +97,6 @@ mpeg4はlibxvidよりもffmpegが強制終了しにくいです
 初期設定に書いてある配信設定例はオプションを必要最低限入れたのものです  
 以下の配信設定例はオプションを必要以上入れたものなので参考にして下さい
 
--vf smartblurは、ぼかしフィルタでビットレートを節約できます  
-動画がぼけるのが嫌ならば外してください
-
--vf hqdn3dは、ノイズ除去フィルタでビットレートを節約できます  
-
--vfは並び順に実行されるので並び方に注意しましょう  
--vf smartblur,hqdn3dの並び順が良いらしい
-
 libxvid配信設定の例  
 ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -b:v 1000k -g 300 -trellis 1 -me_method full -mbd rd -variance_aq 1 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
@@ -118,6 +110,28 @@ ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video
 
 mpeg4配信設定の例  
 ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -b:v 1000k -g 300 -trellis 1 -me_method epzs -mbd rd -cmp 2 -subcmp 2 -precmp 2 -dia_size 2 -pre_dia_size 2 -preme 2 -last_pred 3 -mpv_flags +skip_rd+cbp_rd+mv0 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+
+-vf smartblurは、ぼかしフィルタでビットレートを節約できます  
+動画がぼけるのが嫌ならば外してください
+
+-vf hqdn3dは、ノイズ除去フィルタでビットレートを節約できます  
+
+-vfは並び順に実行されるので並び方に注意しましょう  
+-vf smartblur,hqdn3dの並び順が良いらしい
+
+### 最適な解像度について
+
+解像度の一覧が書いています。解像度は縦横とも16で割り切れる数値にしましょう  
+https://lunatilia.wordpress.com/knowledge/
+
+解像度は縦横とも16で割り切れる数値じゃないと画質が悪くなります。理由は下記にURLに書いてます  
+http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpeg4#df8b8b84
+
+低いビットレートで解像度を上げすぎると、よく動く場面でブロックノイズが出ます  
+動画のビットレートが1000kbpsでフレームレートが30fpsなら最適な解像度は  
+アスペクト比が4:3の場合は640x480
+アスペクト比が16:9の場合は768x432
+が大体の目安です
 
 ## なんでも実況Vで配信する時の注意点
 
@@ -139,9 +153,6 @@ https://www.ffmpeg.org/ffmpeg-codecs.html#libmp3lame-1
 
 -vfのオプションはここを参考にして下さい  
 https://ffmpeg.org/ffmpeg-filters.html
-
-解像度の一覧が書いています。解像度は縦横とも16で割り切れる数字にしましょう
-https://lunatilia.wordpress.com/knowledge/
 
 ## OBSで配信する時の設定
 
