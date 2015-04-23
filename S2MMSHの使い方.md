@@ -125,10 +125,10 @@ ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video
 
 mpeg4配信設定の例
 
-設定例1
+設定例1  
 ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -b:v 1000k -g 300 -trellis 1 -me_method epzs -mbd rd -cmp 2 -subcmp 2 -precmp 2 -dia_size 2 -pre_dia_size 2 -preme 2 -last_pred 3 -mpv_flags +skip_rd+cbp_rd+mv0 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
-設定例2
+設定例2  
 ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -b:v 1000k -g 300 -trellis 1 -me_method epzs -mbd rd -cmp 2 -subcmp 2 -precmp 2 -dia_size 2 -pre_dia_size 2 -preme 2 -mpv_flags +skip_rd+cbp_rd+mv0 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 -vf smartblurは、ぼかしフィルタでビットレートを節約できます  
