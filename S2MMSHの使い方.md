@@ -196,8 +196,8 @@ nginxのconfフォルダの中にnginx.confを作成して入れてください
     
             application live {
                 live  on;
-                record  off;
                 interleave  on;
+                wait_video  on;
             }
         }
     }
