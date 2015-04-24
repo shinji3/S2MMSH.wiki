@@ -192,12 +192,22 @@ nginxのconfフォルダの中にnginx.confを作成して入れてください
     rtmp {
         server {
             listen  8888;
-            chunk_size  4096;
     
             application live {
                 live  on;
                 interleave  on;
                 wait_video  on;
+
+                allow publish 127.0.0.1;
+                allow publish 192.168.0.0/16;
+                allow publish 172.16.0.0/12;
+                allow publish 10.0.0.0/8;
+                deny publish all;
+                allow play 127.0.0.1;
+                allow play 192.168.0.0/16;
+                allow play 172.16.0.0/12;
+                allow play 10.0.0.0/8;
+                deny play all;
             }
         }
     }
