@@ -214,7 +214,7 @@ nginxのconfフォルダの中にnginx.confを作成して入れてください
         }
     }
 
-nginxには同時配信機能が有ります  
+nginxには配信機能があって複数のライブ配信サイトに同時配信出来ます  
 nginx.confの#push rtmp://127.0.0.1:8888/live/livestream;  
 のコメントアウトを外して※#pushをpushにする  
 rtmp://127.0.0.1:8888/live/livestreamの部分を  
