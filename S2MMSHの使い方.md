@@ -208,6 +208,8 @@ nginxのconfフォルダの中にnginx.confを作成して入れてください
                 allow play 172.16.0.0/12;
                 allow play 10.0.0.0/8;
                 deny play all;
+    
+                #push rtmp://127.0.0.1:8888/live/livestream;
             }
         }
     }
