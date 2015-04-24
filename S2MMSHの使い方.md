@@ -214,6 +214,19 @@ nginxのconfフォルダの中にnginx.confを作成して入れてください
         }
     }
 
+nginxには同時配信機能が有ります  
+#push rtmp://127.0.0.1:8888/live/livestream;  
+のコメントアウトを外して※#pushをpushにする  
+rtmp://127.0.0.1:8888/live/livestreamの部分を  
+配信するサイトのrtmpサーバーのURLにすれば配信することが出来ます  
+pushは複数書くことが出来るので同時配信が出来ます
+
+pushの詳しい書き方は下記のURLに書いています  
+http://seesaawiki.jp/jaijai/d/Nginx%A4%C7RTMP%C6%B1%BB%FE%C7%DB%BF%AE
+
+nginxのrtmpモジュールの公式ドキュメント  
+https://github.com/arut/nginx-rtmp-module/wiki
+
 設定が終わったらnginx.exeをダブルクリックで起動させます  
 ※コマンドプロンプトで起動させるとコマンドプロンプトのウィンドウが残ります
 
