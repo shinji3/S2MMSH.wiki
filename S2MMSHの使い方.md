@@ -100,7 +100,7 @@ https://lunatilia.wordpress.com/knowledge/
 解像度は縦横とも16で割り切れる数値じゃないと画質が悪くなります。理由は下記にURLに書いてます  
 http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpeg4#df8b8b84
 
-低いビットレートで解像度を上げすぎると、よく動く場面でブロックノイズが出ます  
+低いビットレートで解像度を上げすぎると、よく動く場面でブロックノイズが出ます※特にmpeg4  
 動画のビットレートが1000kbpsでフレームレートが30fpsなら最適な解像度は  
 アスペクト比が4:3の場合は640x480  
 アスペクト比が16:9の場合は768x432  
