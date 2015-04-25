@@ -106,6 +106,8 @@ http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpe
 アスペクト比が16:9の場合は768x432  
 が大体の目安です
 
+[解像度から最適なビットレートを計算します](javascript:alert(parseInt(Math.sqrt(parseInt(prompt('横の解像度は？'))*parseInt(prompt('縦の解像度は？')))*1.8)+'kbps');)
+
 ## 配信設定の例
 
 初期設定に書いてある配信設定例はオプションを必要最低限入れたのものです  
