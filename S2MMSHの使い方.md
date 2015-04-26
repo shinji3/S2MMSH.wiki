@@ -107,7 +107,8 @@ http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpe
 アスペクト比が16:9の場合は768x432  
 が大体の目安です
 
-解像度から最適なビットレートを計算するjavascript。ブラウザでF12キーを押してコンソールから実行します。
+解像度から最適なビットレートを計算するjavascript。ブラウザでF12キーを押してコンソールから実行します。  
+最適なビットレートはffmpegのオプションによって違うので1.8の部分を弄って自分の設定に合わせることが出来ます。
 
     alert(parseInt(Math.sqrt(parseInt(prompt('横の解像度は？'))*parseInt(prompt('縦の解像度は？')))*1.8)+'kbps');
 
