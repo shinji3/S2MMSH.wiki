@@ -67,9 +67,6 @@ Bフレーム(-bf 16 -b_strategy 1 -thread_type -slice)とQpel(-flags +qpel)
 mpeg4の場合はGMC(-flags +gmc)が使えますが
 使うと再生が重くなり画質も悪くなる場合が多いのでオススメしません
 
-mpeg4の場合はMPEG Quantization(-mpeg_quant 1)が使えますが
-実写向けでゲームやアニメでは指定すると逆に画質が悪くなるのでオススメしません
-
 ## WMP11以下(XPとVista)で再生可能か確認する方法
 
 配信を始めたらffmpegに同封してあるffprobeに以下のようなコマンドを打つ  
