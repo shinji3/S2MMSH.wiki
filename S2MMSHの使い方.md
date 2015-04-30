@@ -117,7 +117,8 @@ http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpe
 初期設定に書いてある配信設定例はオプションを必要最低限入れたのものです  
 以下の配信設定例はオプションを必要以上入れたものなので参考にして下さい  
 画質に与える影響が大きいので-mbd rd(libxvidの場合は重いので-mbd bits)と-flags +mv4と-flags +aicと-trellis 1は指定推奨  
--variance_aq 1はlibxvidしか使えませんが画質に与える影響が大きいので指定推奨
+-variance_aq 1はlibxvidしか使えませんが画質に与える影響が大きいので指定推奨  
+-mpeg_quant 1はmpeg4しか使えませんが画質に与える影響が大きいので指定推奨
 
 libxvid配信設定の例  
 ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -b:v 1000k -g 300 -trellis 1 -me_method full -mbd rd -variance_aq 1 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
