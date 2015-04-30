@@ -150,6 +150,9 @@ ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video
 設定例5  
 ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -b:v 1000k -g 300 -trellis 1 -me_method epzs -mbd rd -mpeg_quant 1 -mpv_flags +skip_rd+cbp_rd+mv0 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
+設定例6  
+ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -b:v 1000k -g 300 -trellis 1 -me_method epzs -mbd rd -mpeg_quant 1 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+
 -vf smartblurは、ぼかしフィルタでビットレートを節約できます  
 動画がぼけるのが嫌ならば外してください
 
