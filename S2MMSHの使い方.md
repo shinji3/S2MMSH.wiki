@@ -116,7 +116,7 @@ http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpe
 
 初期設定に書いてある配信設定例はオプションを必要最低限入れたのものです  
 以下の配信設定例はオプションを必要以上入れたものなので参考にして下さい  
-画質に与える影響が大きいので-mbd rd(libxvidの場合は重いので-mbd bits)と-flags +mv4と-trellis 1は指定推奨  
+画質に与える影響が大きいので-mbd rd(libxvidの場合は重いので-mbd bits)と-flags +mv4と-flags +aicと-trellis 1は指定推奨  
 -variance_aq 1はlibxvidしか使えませんが画質に与える影響が大きいので指定推奨
 
 libxvid配信設定の例  
