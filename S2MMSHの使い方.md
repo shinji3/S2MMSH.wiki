@@ -130,7 +130,7 @@ ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video
 特にこだわりが無ければ作者のオススメ設定をコピるだけでそれなりに綺麗にエンコ出来ます  
 mpeg4は設定できる項目が多いので設定例を複数書いてます  
 設定例の数字が上がるほど軽い設定です  
-設定例4くらいが画質と速度のバランスが取れています
+設定例5くらいが画質と速度のバランスが取れています
 
 libxvid配信設定の例  
 ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -b:v 1000k -g 300 -trellis 1 -me_method full -mbd bits -variance_aq 1 -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
