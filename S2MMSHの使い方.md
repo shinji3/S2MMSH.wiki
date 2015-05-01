@@ -162,6 +162,7 @@ ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video
 
 ## なんでも実況Vで配信する時の注意点
 
+Kagamin2の最新版(v2.1.15)はmpeg4とlibxvidをリレー出来ないので旧版(v1.3.8)かKagamin2DER(Ver2/1.3.85)を使ってください  
 PUSH配信する時にサーバーがKagamin2の場合は音声ストリームがコンテナの先頭にこないとうまくリレーされないため、
 上手くいかない場合はffmpegコマンドのオプションに「-map 0:a -map 0:v」を指定するとよい。（音声のストリーム位置を先頭にするオプション）
 
