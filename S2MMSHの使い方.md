@@ -164,6 +164,11 @@ ffmpeg -re -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video
 
 Kagamin2の最新版(v2.1.15)はmpeg4とlibxvidをリレー出来ないので  
 Kagamin2の旧版(v1.3.8)かKagamin2DER(Ver2/1.3.85)を使ってください  
+Kagamin2DERはKagamin2の旧版の改造版なのでKagamin2DERをお勧めします
+
+Kagamin2DERはココからダウンロードをして下さい  
+http://gate-keeper.ddo.jp/wiki/index.php?Kagamin2DER
+
 PUSH配信する時にサーバーがKagamin2の場合は音声ストリームがコンテナの先頭にこないとうまくリレーされないため、
 上手くいかない場合はffmpegコマンドのオプションに「-map 0:a -map 0:v」を指定するとよい。（音声のストリーム位置を先頭にするオプション）
 
