@@ -28,11 +28,11 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 ※動画のビットレートの指定方法  
 -b:vは平均ビットレートを指定します。-maxrateと-bufsizeはmpeg4のみ使えます。  
 -gはキーフレームの間隔です。フレームレートの10倍が目安です。例えば30fpsなら-gは300。  
--maxrateは最大ビットレートを指定します。-bufsizeは-maxrateのとりあえず4倍の値を指定します。  
+-maxrateは最大ビットレートを指定します。-bufsizeは-maxrateのとりあえず10倍の値を指定します。  
 rc buffer underflowのエラーが起きたら-bufsizeを上げてください
 
 ※-maxrateと-bufsizeの例  
--b:v 1000k -maxrate 1000k -bufsize 4000k
+-b:v 1000k -maxrate 1000k -bufsize 10000k
 
 ## 配信の仕方
 
