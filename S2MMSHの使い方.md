@@ -32,7 +32,7 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 rc buffer underflowのエラーが起きたら-bufsizeを上げてください
 
 ※-maxrateと-bufsizeの例  
--b:v 1000k -maxrate 1000k -bufsize 40000k
+-b:v 1000k -maxrate 1000k -bufsize 4000k
 
 ## 配信の仕方
 
