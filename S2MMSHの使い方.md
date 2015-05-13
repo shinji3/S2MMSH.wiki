@@ -33,7 +33,8 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 -threadsを0にすると(CPUのコア数-1)が指定される。
 
 -maxrateは最大ビットレートを指定します。-bufsizeは-maxrateの2倍の値を指定します。  
-rc buffer underflowのエラーが起きたら-maxrateと-bufsizeを上げてください
+rc buffer underflowのエラーが起きたら-maxrateと-bufsizeを上げてください  
+ffmpegのコマンドに -v error を付けるとエラーメッセージだけ表示されるので rc buffer underflow のエラーが起きているか分かりやすいと思います
 
 ※-maxrateと-bufsizeの例  
 -b:v 1000k -maxrate 1000k -bufsize 2000k
