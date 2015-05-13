@@ -39,8 +39,13 @@ ffmpegのコマンドに -v error を付けるとエラーメッセージだけ�
 ※-maxrateと-bufsizeの例  
 -b:v 1000k -maxrate 1000k -bufsize 2000k
 
-※上記の例でrc buffer underflowのエラーが起きたら  
+上記の例でrc buffer underflowのエラーが起きたら
+
+※-maxrateと-bufsizeを上げて下さい  
 -b:v 1000k -maxrate 1100k -bufsize 2200k
+
+※もしくは-b:vを下げてください  
+-b:v 900k -maxrate 1000k -bufsize 2000k
 
 ## 配信の仕方
 
