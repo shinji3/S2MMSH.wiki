@@ -32,20 +32,20 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 -threadsはスレッド数で(CPUのコア数+α)を指定するとエンコードを高速化できる。  
 -threadsを0にすると(CPUのコア数-1)が指定される。
 
--maxrateは最大ビットレートを指定します。-bufsizeは-maxrateの2倍の値を指定します。  
+-minrateは最小ビットレートを指定します。-maxrateは最大ビットレートを指定します。-bufsizeは-maxrateの値を指定します。  
 rc buffer underflowのエラーが起きたら-maxrateと-bufsizeを上げてください  
 ffmpegのコマンドに -v error を付けるとエラーメッセージだけ表示されるので rc buffer underflow のエラーが起きているか分かりやすいと思います
 
-※-maxrateと-bufsizeの例  
--b:v 1000k -maxrate 1000k -bufsize 2000k
+※-minrateと-maxrateと-bufsizeの例  
+-b:v 1000k -minrate 1000k -maxrate 1000k -bufsize 1000k
 
 上記の例でrc buffer underflowのエラーが起きたら
 
 ※-maxrateと-bufsizeを上げて下さい  
--b:v 1000k -maxrate 1100k -bufsize 2200k
+-b:v 1000k -minrate 1000k -maxrate 1100k -bufsize 1100k
 
-※もしくは-b:vを下げてください  
--b:v 900k -maxrate 1000k -bufsize 2000k
+※もしくは-b:vと-minrateを下げてください  
+-b:v 900k -minrate 900k -maxrate 1000k -bufsize 1000k
 
 ## 配信の仕方
 
