@@ -30,7 +30,7 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 -gはキーフレームの間隔です。フレームレートの10倍が目安です。例えば30fpsなら-gは300。
 
 -threadsはスレッド数で(CPUのコア数+α)を指定するとエンコードを高速化できる。  
--threadsを0にすると(CPUのコア数-1)が指定される。
+-threadsを0にすると(CPUのコア数-1)が指定される。デフォルト値は0。
 
 -maxrateは最大ビットレートを指定します。-bufsizeは-maxrateの値を指定します。  
 -bufsizeのサイズは小さいほど-maxrateの効果が高くなりますが余り小さいとrc buffer underflowのエラーが起きます。  
