@@ -110,10 +110,10 @@ mpeg4はlibxvidよりもffmpegが強制終了しにくいです
 
 ## 最適な解像度について
 
-解像度の一覧が書いています。解像度は縦横とも16で割り切れる数値にしましょう  
+解像度の一覧が書いています。動画の幅と高さは16の倍数を推奨。次善の選択は8の倍数、さらに次善の選択は4の倍数。  
 https://lunatilia.wordpress.com/knowledge/
 
-解像度は縦横とも16で割り切れる数値じゃないと画質が悪くなります。理由は下記にURLに書いてます  
+16の倍数を推奨する理由は下記にURLを参照  
 http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpeg4#df8b8b84
 
 2Dのゲームなら、それほどビットレートが必要じゃないので低い解像度で高いビットレートでも大丈夫ですが  
