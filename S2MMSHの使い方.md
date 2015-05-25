@@ -26,13 +26,13 @@ ffmpegで使えるデバイスの一覧を出力させるコマンドです
 ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 
 ※動画のビットレートの指定方法  
--b:vは平均ビットレートを指定します。-bufsizeと-maxrateはmpeg4のみ使えます。  
+-b:vは平均ビットレートを指定します。-maxrateと-bufsizeはmpeg4のみ使えます。  
 -gはキーフレームの間隔です。フレームレートの10倍が目安です。例えば30fpsなら-gは300。
 
 -threadsはスレッド数で(CPUのコア数+α)を指定するとエンコードを高速化できる。  
 -threadsを0にすると(CPUのコア数-1)が指定される。デフォルト値は0。
 
--bufsizeは-b:vの値を指定します。-maxrateは最大ビットレートを指定します。  
+-maxrateは最大ビットレートを指定します。-bufsizeは-maxrateの値を指定します。  
 -bufsizeのサイズは小さいほど-maxrateの効果が高くなりますが余り小さいとrc buffer underflowのエラーが起きます。  
 rc buffer underflowのエラーが起きたら-maxrateと-bufsizeを上げてください  
 ffmpegのコマンドに -v error を付けるとエラーメッセージだけ表示されるので rc buffer underflow のエラーが起きているか分かりやすいと思います
@@ -41,15 +41,15 @@ ffmpegのコマンドに -v error を付けるとエラーメッセージだけ�
 反対に1に近いほどビットレートの変動幅が大きくなります。簡単に言うとVBRよりになる。デフォルト値は0.5。
 
 ※-maxrateと-bufsizeの例  
--b:v 1000k -bufsize 1000k -maxrate 1000k -qcomp 0
+-b:v 1000k -maxrate 1000k -bufsize 1000k -qcomp 0
 
 上記の例でrc buffer underflowのエラーが起きたら
 
-※-maxrateを上げて下さい  
--b:v 1000k -bufsize 1000k -maxrate 1100k -qcomp 0
+※-maxrateと-bufsizeを上げて下さい  
+-b:v 1000k -maxrate 1100k -bufsize 1100k -qcomp 0
 
-※もしくは-b:vと-bufsizeを下げてください  
--b:v 900k -bufsize 900k -maxrate 1000k -qcomp 0
+※もしくは-b:vを下げてください  
+-b:v 900k -maxrate 1000k -bufsize 1000k -qcomp 0
 
 ## 配信の仕方
 
