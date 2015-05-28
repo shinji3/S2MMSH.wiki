@@ -67,10 +67,18 @@ ffmpegをキーボードのQで終了出来ないのでDirectShowが開放でき
 入れないと再生出来ないことが有ります
 
 libxvidの場合  
--vtag M4S2 -flags -global_header
+-vtag M4S2 -flags -global_header -mbd bits
+
+もしくは
+
+-vtag M4S2 -flags -global_header -mbd rd
 
 mpeg4の場合  
--vtag M4S2 -flags +global_header
+-vtag M4S2 -flags +global_header -me_method epzs -dia_size 1025 -pre_dia_size 1025
+
+もしくは
+
+-vtag M4S2 -flags +global_header -me_method zero -dia_size 1025 -pre_dia_size 1025
 
 ### ffmpegで以下のコマンドは必ず入れないこと
 入れると(Advanced Simple Profile)になりWMP11以下で再生出来ないです
