@@ -6,6 +6,10 @@ https://github.com/shinji3/S2MMSH/releases
 ffmpegはココからダウンロードをして下さい  
 http://ffmpeg.zeranoe.com/builds/
 
+ffmpegの古いバージョンはココからダウンロードをして下さい  
+http://ffmpeg.zeranoe.com/builds/win32/  
+http://ffmpeg.zeranoe.com/builds/win64/
+
 SCFFはココからダウンロードをして下さい※デスクトップをキャプチャする場合  
 https://github.com/Alalf/SCFF-DirectShow-Filter
 
