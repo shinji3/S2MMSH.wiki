@@ -15,6 +15,10 @@ https://github.com/Alalf/SCFF-DirectShow-Filter
 
 ## 初期設定
 
+※最新のffmpegは何故かlibxvidの配信が出来ないのでlibxvidを使って配信する場合は古いバージョンをお使いください。  
+http://ffmpeg.zeranoe.com/builds/win32/static/ffmpeg-2.5.2-win32-static.7z  
+http://ffmpeg.zeranoe.com/builds/win64/static/ffmpeg-2.5.2-win64-static.7z
+
 ffmpegパスの右側にある参照ボタンを押してffmpeg.exeを指定して下さい  
 入力ストリームをtcp://127.0.0.1:6665?listenにして下さい。配信ポートを8080にして下さい
 ffmpegのbatファイルを作成して下のようなコマンドを書き込んで下さい
