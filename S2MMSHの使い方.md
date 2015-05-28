@@ -89,7 +89,8 @@ mpeg4の場合は
 -me_method zero -dia_size 1025 -pre_dia_size 1025  
 を入れます。
 
--me_method zeroは画質が悪いので、-me_method epzsを推奨
+-me_method zeroは画質が悪いので、-me_method epzsを推奨  
+-dia_sizeと-pre_dia_sizeは1025から1028の数値を入れます。1025が一番軽いので1025を推奨
 
 ### ffmpegで以下のコマンドは必ず入れないこと
 入れると(Advanced Simple Profile)になりWMP11以下で再生出来ないです
