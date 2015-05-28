@@ -78,7 +78,8 @@ libxvidの場合は-mbd bitsか-mbd rdを入れます。-mbd rdは重いので-m
 mpeg4の場合は  
 -me_method epzs -dia_size 1025 -pre_dia_size 1025  
 か  
--me_method zero -dia_size 1025 -pre_dia_size 1025
+-me_method zero -dia_size 1025 -pre_dia_size 1025  
+を入れます。
 
 -me_method zeroは画質が悪いので、-me_method epzsを推奨
 
