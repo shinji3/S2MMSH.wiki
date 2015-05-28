@@ -133,7 +133,7 @@ FPSやTPSなどの高いビットレートが必要なゲームで低いビッ�
 
 初期設定に書いてある配信設定例はオプションを必要最低限入れたのものです  
 以下の配信設定例はオプションを必要以上入れたものなので参考にして下さい  
-画質に与える影響が大きいので-mbd rd(libxvidの場合は重いので-mbd bits)と-flags +mv4と-flags +aicと-trellis 1は指定推奨  
+画質に与える影響が大きいので-mbd rd(libxvidの場合は重いので-mbd bits)と-trellis 1と-flags +mv4と-flags +aicは指定推奨  
 -variance_aq 1はlibxvidしか使えませんが画質に与える影響が大きいので指定推奨  
 -mpeg_quant 1はmpeg4しか使えませんが画質に与える影響が大きいので-trellis 1を指定してる場合は指定推奨  
 -trellis 1を指定せず-mpeg_quant 1を使うと逆に画質が悪くなったりします
