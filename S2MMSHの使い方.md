@@ -69,15 +69,13 @@ ffmpegをキーボードのQで終了出来ないのでDirectShowが開放でき
 libxvidの場合  
 -vtag M4S2 -flags -global_header -mbd bits
 
-もしくは
-
+もしくは  
 -vtag M4S2 -flags -global_header -mbd rd
 
 mpeg4の場合  
 -vtag M4S2 -flags +global_header -me_method epzs -dia_size 1025 -pre_dia_size 1025
 
-もしくは
-
+もしくは  
 -vtag M4S2 -flags +global_header -me_method zero -dia_size 1025 -pre_dia_size 1025
 
 ### ffmpegで以下のコマンドは必ず入れないこと
