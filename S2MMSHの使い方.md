@@ -15,7 +15,7 @@ https://github.com/Alalf/SCFF-DirectShow-Filter
 
 ## 初期設定
 
-※最新のffmpegは何故かlibxvidの配信が出来ないのでlibxvidを使って配信する場合は古いバージョンをお使いください。  
+※最新のffmpegは何故かlibxvidの配信がWMP11以下で再生できないのでlibxvidを使って配信する場合は古いバージョンをお使いください。  
 http://ffmpeg.zeranoe.com/builds/win32/static/ffmpeg-20150402-git-d759844-win32-static.7z  
 http://ffmpeg.zeranoe.com/builds/win64/static/ffmpeg-20150402-git-d759844-win64-static.7z
 
