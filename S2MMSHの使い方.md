@@ -77,7 +77,7 @@ libxvidの場合
 mpeg4の場合  
 -vtag M4S2 -flags +global_header -me_method epzs -dia_size 1025 -pre_dia_size 1025
 
-WMP11以下でチラつきを無くすには  
+WMP11以下で画面のチラつきを無くすには  
 libxvidの場合は-mbd bitsか-mbd rdを入れます。-mbd rdは重いので-mbd bitsを推奨
 
 mpeg4の場合は  
