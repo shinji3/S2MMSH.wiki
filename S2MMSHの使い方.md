@@ -45,19 +45,16 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 rc buffer underflowのエラーが起きたら-maxrateと-bufsizeを上げてください  
 ffmpegのコマンドに -v error を付けるとエラーメッセージだけ表示されるので rc buffer underflow のエラーが起きているか分かりやすいと思います
 
--qcompを0に近いほどビットレートの変動幅が小さくなります。簡単に言うとCBRよりになる。  
-反対に1に近いほどビットレートの変動幅が大きくなります。簡単に言うとVBRよりになる。デフォルト値は0.5。
-
 ※-maxrateと-bufsizeの例  
--b:v 1000k -maxrate 1000k -bufsize 1000k -qcomp 0
+-b:v 1000k -maxrate 1000k -bufsize 1000k
 
 上記の例でrc buffer underflowのエラーが起きたら
 
 ※-maxrateと-bufsizeを上げて下さい  
--b:v 1000k -maxrate 1100k -bufsize 1100k -qcomp 0
+-b:v 1000k -maxrate 1100k -bufsize 1100k
 
 ※もしくは-b:vを下げてください  
--b:v 900k -maxrate 1000k -bufsize 1000k -qcomp 0
+-b:v 900k -maxrate 1000k -bufsize 1000k
 
 ## 配信の仕方
 
