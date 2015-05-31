@@ -252,7 +252,7 @@ OBSのPUSH先をPeercastStationにしていたのですが
 nginxはココからダウンロードをして下さい  
 http://nginx-win.ecsds.eu/
 
-最新のnginxはrtmpモジュールが組み込まれていなくて使えないのでnginx 1.7.12.1をお使いください  
+最新のnginxはrtmpモジュールが使えないのでnginx 1.7.12.1をお使いください  
 http://nginx-win.ecsds.eu/download/nginx%201.7.12.1%20Lizard.zip
 
 nginxのconfフォルダの中にnginx.confを作成して入れてください  
