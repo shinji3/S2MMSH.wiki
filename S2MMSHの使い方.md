@@ -134,7 +134,7 @@ https://lunatilia.wordpress.com/knowledge/dtv/
 http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpeg4#df8b8b84
 
 2Dのゲームなら、それほどビットレートが必要じゃないので低い解像度で高いビットレートでも大丈夫ですが  
-FPSやTPSなどの高いビットレートが必要なゲームで低いビットレートで解像度が高いと、よく動く場面でブロックノイズが出ます※特にmpeg4
+FPSやTPSなどの高いビットレートが必要なゲームで低いビットレートで解像度が高いと、よく動く場面でブロックノイズが出ます
   
 高いビットレートが必要なゲームで動画のビットレートが1000kbpsでフレームレートが30fpsなら最適な解像度は  
 アスペクト比が4:3の場合は640x480  
