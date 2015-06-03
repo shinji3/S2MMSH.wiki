@@ -209,8 +209,10 @@ ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video
 
 ## なんでも実況Vで配信する時の注意点
 
-Kagamin2の最新版(v2.1.15)はmpeg4とlibxvidをリレー出来ないので  
-Kagamin2の旧版(v1.3.8)かKagamin2DER(Ver2/1.3.85)を使ってください  
+TCP経由じゃなくて上級者向け設定（ffmpegコマンド直接修正）経由でやらないとKagamin2の最新版(v2.1.15)で配信できないようです  
+なので、なんでも実況Vで配信したい方はmpeg4で上級者向け設定（ffmpegコマンド直接修正）経由で配信をして下さい
+
+Kagamin2の旧版(v1.3.8)かKagamin2DER(Ver2/1.3.85)だとTCP経由の配信でも配信できるみたいです  
 Kagamin2DERはKagamin2の旧版の改造版なのでKagamin2DERをお勧めします
 
 Kagamin2DERはココからダウンロードをして下さい  
