@@ -200,13 +200,21 @@ ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video
 設定例9  
 ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header -me_method epzs -dia_size 1025 -pre_dia_size 1025 -b:v 1000k -g 300 -mbd rd -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
+その他のオプション
+
+-scplx_maskはブロックノイズを減らすことが出来ますが、強くかけるほど画像の鮮明さが失われます  
+0.0から1.0までの数値まで使えます。通常使う範囲は0.0から0.5まで  
+例 -scplx_mask 0.5
+
 -vf smartblurは、ぼかしフィルタでビットレートを節約できます  
-動画がぼけるのが嫌ならば外してください
-
+-vf boxblurは、ぼかしフィルタでビットレートを節約できます  
 -vf hqdn3dは、ノイズ除去フィルタでビットレートを節約できます  
+-vf unsharpは、シャープフィルタで動画をシャープにすることが出来ます  
 
--vfは並び順に実行されるので並び方に注意しましょう  
--vf smartblur,hqdn3dの並び順が良いらしい
+-vfはカンマ区切りで複数実行できます  
+例 -vf hqdn3d,unsharp
+
+-vfは並び順に実行されるので並び方に注意しましょう
 
 ## なんでも実況Vで配信する時の注意点
 
