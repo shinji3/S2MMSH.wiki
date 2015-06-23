@@ -34,7 +34,7 @@ ffmpegで使えるデバイスの一覧を出力させるコマンドです
 ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 
 ※動画のビットレートの指定方法  
--b:vは平均ビットレートを指定します。-maxrateと-bufsizeはmpeg4のみ使えます。  
+-b:vは平均ビットレートを指定します。-btと-minrateと-maxrateと-bufsizeはmpeg4のみ使えます。  
 -gはキーフレームの間隔です。フレームレートの10倍が目安です。例えば30fpsなら-gは300。
 
 -threadsはスレッド数で(CPUのコア数+α)を指定するとエンコードを高速化できる。  
