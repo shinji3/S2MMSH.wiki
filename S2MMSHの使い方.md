@@ -15,7 +15,7 @@ https://github.com/Alalf/SCFF-DirectShow-Filter
 
 ## 初期設定
 
-※最新のffmpegは何故かlibxvidの配信がWMP11以下で再生できないのでlibxvidを使って配信する場合は古いバージョンをお使いください。  
+※最新のffmpegはmpeg4の配信で-minrateを使うとバグるのとlibxvidの配信がWMP11以下で再生できないので最新のバージョンでは無く下のURLの古いバージョンをお使いください。  
 http://ffmpeg.zeranoe.com/builds/win32/static/ffmpeg-20150402-git-d759844-win32-static.7z  
 http://ffmpeg.zeranoe.com/builds/win64/static/ffmpeg-20150402-git-d759844-win64-static.7z
 
@@ -41,7 +41,8 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 -threadsを0にすると(CPUのコア数-1)が指定される。デフォルト値は0。
 
 -btはビットレートの変動幅を指定します。-b:vと同じ値を指定します。  
--minrateは最小ビットレートを指定します。高くするとビットレートの変動幅が小さくなり-maxrateを減らせますが。高くしすぎると映像がバグったりするので調整が必要。  
+-minrateは最小ビットレートを指定します。高くするとビットレートの変動幅が小さくなり-maxrateを減らせます。  
+ffmpegのバージョンが高いと-minrateを使うと映像がバグります。ffmpeg-20150402-git-d759844を使いましょう。  
 -maxrateは最大ビットレートを指定します。-bufsizeは-maxrateの1倍から2倍の値を指定します。  
 -bufsizeのサイズは小さいほど-maxrateの効果が高くなりますが余り小さいとrc buffer underflowのエラーが起きます。  
 rc buffer underflowのエラーが起きたら-maxrateと-bufsizeを上げてください  
