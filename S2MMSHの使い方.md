@@ -3,21 +3,21 @@
 S2MMSHはココからダウンロードをして下さい  
 https://github.com/shinji3/S2MMSH/releases
 
-ffmpegはココからダウンロードをして下さい  
+ffmpegはココからダウンロードをして下さい※最新のffmpegでは無くffmpeg-20150402-git-d759844をお使いください  
 http://ffmpeg.zeranoe.com/builds/
 
-ffmpegの古いバージョンはココからダウンロードをして下さい  
+ffmpegの古いバージョンはココからダウンロードをして下さい※最新のffmpegでは無くffmpeg-20150402-git-d759844をお使いください  
 http://ffmpeg.zeranoe.com/builds/win32/  
 http://ffmpeg.zeranoe.com/builds/win64/
+
+最新のffmpegはmpeg4の配信で-minrateを使うとバグるのとlibxvidの配信がWMP11以下で再生できないので最新のバージョンでは無く下のURLの古いバージョンをお使いください。  
+http://ffmpeg.zeranoe.com/builds/win32/static/ffmpeg-20150402-git-d759844-win32-static.7z  
+http://ffmpeg.zeranoe.com/builds/win64/static/ffmpeg-20150402-git-d759844-win64-static.7z
 
 SCFFはココからダウンロードをして下さい※デスクトップをキャプチャする場合  
 https://github.com/Alalf/SCFF-DirectShow-Filter
 
 ## 初期設定
-
-※最新のffmpegはmpeg4の配信で-minrateを使うとバグるのとlibxvidの配信がWMP11以下で再生できないので最新のバージョンでは無く下のURLの古いバージョンをお使いください。  
-http://ffmpeg.zeranoe.com/builds/win32/static/ffmpeg-20150402-git-d759844-win32-static.7z  
-http://ffmpeg.zeranoe.com/builds/win64/static/ffmpeg-20150402-git-d759844-win64-static.7z
 
 ffmpegパスの右側にある参照ボタンを押してffmpeg.exeを指定して下さい  
 入力ストリームをtcp://127.0.0.1:6665?listenにして下さい。配信ポートを8080にして下さい
