@@ -44,20 +44,25 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 -minrateは最小ビットレートを指定します。高くするとビットレートの変動幅が小さくなり-maxrateを減らせます。  
 ffmpegのバージョンが高いと-minrateを使うと映像がバグります。ffmpeg-20150402-git-d759844を使いましょう。  
 -maxrateは最大ビットレートを指定します。-bufsizeは-maxrateの1倍から2倍の値を指定します。  
--bufsizeのサイズは小さいほど-maxrateの効果が高くなりますが余り小さいとrc buffer underflowのエラーが起きます。  
+-bufsizeのサイズは小さいほど-maxrateの効果が高くなりますが余り小さいとrc buffer underflowのエラーが起きます。
+-qmin 1 -lmin 1*QP2LAMBDAは画質の最大値を上げます。-minrateの効果を上げることが出来ます。  
+-qcompは数値を上げればVBRよりになり、数値を下げればCBRよりになります。  
+0.0から1.0までの数値まで使えます。通常使う範囲は0.5から0.7まで  
+例 -qcomp 0.7
+
 rc buffer underflowのエラーが起きたら-maxrateと-bufsizeを上げてください  
 ffmpegのコマンドに -v error を付けるとエラーメッセージだけ表示されるので rc buffer underflow のエラーが起きているか分かりやすいと思います
 
 ※-btと-minrateと-maxrateと-bufsizeの例  
--b:v 1000k -bt 1000k -minrate 1000k -maxrate 1000k -bufsize 1000k
+-b:v 1000k -bt 1000k -minrate 1000k -maxrate 1000k -bufsize 1000k -qcomp 0.7 -qmin 1 -lmin 1*QP2LAMBDA
 
 上記の例でrc buffer underflowのエラーが起きたら
 
 ※-maxrateと-bufsizeを上げて下さい  
--b:v 1000k -bt 1000k -minrate 1000k -maxrate 1100k -bufsize 1100k
+-b:v 1000k -bt 1000k -minrate 1000k -maxrate 1100k -bufsize 1100k -qcomp 0.7 -qmin 1 -lmin 1*QP2LAMBDA
 
 ※もしくは-b:vと-btと-minrateを下げてください  
--b:v 900k -bt 900k -minrate 900k -maxrate 1000k -bufsize 1000k
+-b:v 900k -bt 900k -minrate 900k -maxrate 1000k -bufsize 1000k -qcomp 0.7 -qmin 1 -lmin 1*QP2LAMBDA
 
 ## 配信の仕方
 
