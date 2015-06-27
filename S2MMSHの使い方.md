@@ -7,11 +7,15 @@ ffmpegはココからダウンロードをして下さい※最新のffmpegで�
 http://ffmpeg.zeranoe.com/builds/
 
 ffmpegの古いバージョンはココからダウンロードをして下さい※最新のffmpegでは無くffmpeg-20150402-git-d759844をお使いください  
+32bit版  
 http://ffmpeg.zeranoe.com/builds/win32/  
+64bit版  
 http://ffmpeg.zeranoe.com/builds/win64/
 
 最新のffmpegはmpeg4の配信で-minrateを使うとバグるのとlibxvidの配信がWMP11以下で再生できないので最新のバージョンでは無く下のURLの古いバージョンをお使いください。  
+32bit版  
 http://ffmpeg.zeranoe.com/builds/win32/static/ffmpeg-20150402-git-d759844-win32-static.7z  
+64bit版  
 http://ffmpeg.zeranoe.com/builds/win64/static/ffmpeg-20150402-git-d759844-win64-static.7z
 
 SCFFはココからダウンロードをして下さい※デスクトップをキャプチャする場合  
