@@ -48,7 +48,7 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 -minrateは最小ビットレートを指定します。高くするとビットレートの変動幅が小さくなり-maxrateを減らせます。  
 ffmpegのバージョンが高いと-minrateを使うと映像がバグります。ffmpeg-20150402-git-d759844を使いましょう。  
 -maxrateは最大ビットレートを指定します。-bufsizeは-maxrateの1倍から2倍の値を指定します。  
--bufsizeのサイズは小さいほど-maxrateの効果が高くなりますが余り小さいとrc buffer underflowのエラーが起きます。
+-bufsizeのサイズは小さいほど-maxrateの効果が高くなりますが余り小さいとrc buffer underflowのエラーが起きます。  
 -qcompは数値を上げればVBRよりになり、数値を下げればCBRよりになります。  
 0.0から1.0までの数値まで使えます。通常使う範囲は0.5から0.7まで  
 例 -qcomp 0.7
