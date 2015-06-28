@@ -50,7 +50,7 @@ ffmpegのバージョンが高いと-minrateを使うと映像がバグります
 -maxrateは最大ビットレートを指定します。-bufsizeは-maxrateの1倍から2倍の値を指定します。  
 -bufsizeのサイズは小さいほど-maxrateの効果が高くなりますが余り小さいとrc buffer underflowのエラーが起きます。  
 -qcompは数値を上げればVBRよりになり、数値を下げればCBRよりになります。  
-0.0から1.0までの数値まで使えます。通常使う範囲は0.5から0.7まで  
+0.0から1.0までの数値まで使えます。通常使う範囲は0.5から0.7まで。デフォルト値は0.5。  
 例 -qcomp 0.7
 
 rc buffer underflowのエラーが起きたら-maxrateと-bufsizeを上げてください  
