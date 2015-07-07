@@ -235,7 +235,7 @@ Kagamin2の旧版(v1.3.8)かKagamin2DER(Ver2/1.3.85)だとTCP経由の配信で�
 Kagamin2DERはKagamin2の旧版の改造版なのでKagamin2DERをお勧めします
 
 Kagamin2DERはココからダウンロードをして下さい  
-http://gate-keeper.jp/wiki/index.php?Kagamin2DER
+http://gate-keeper.jp/trafficlog/file/Kagamin2_1815_GK_rev2.zip
 
 PUSH配信する時にサーバーがKagamin2の場合は音声ストリームがコンテナの先頭にこないとうまくリレーされないため、
 上手くいかない場合はffmpegコマンドのオプションに「-map 0:a -map 0:v」を指定するとよい。（音声のストリーム位置を先頭にするオプション）
