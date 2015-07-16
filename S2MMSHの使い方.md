@@ -207,10 +207,6 @@ ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video
 
 その他のオプション
 
--scplx_maskはブロックノイズを減らすことが出来ますが、強くかけるほど画像の鮮明さが失われます  
-0.0から1.0までの数値まで使えます。通常使う範囲は0.0から0.5まで  
-例 -scplx_mask 0.5
-
 -vf smartblurは、ぼかしフィルタでビットレートを節約できます  
 -vf boxblurは、ぼかしフィルタでビットレートを節約できます  
 -vf hqdn3dは、ノイズ除去フィルタでビットレートを節約できます  
