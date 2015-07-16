@@ -28,7 +28,7 @@ ffmpegパスの右側にある参照ボタンを押してffmpeg.exeを指定し�
 ffmpegのbatファイルを作成して下のようなコマンドを書き込んで下さい
 
 libxvid版  
-ffmpeg -re -rtbufsize 200M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header -mbd bits -b:v 1000k -g 300 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 200M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header -mbd bits -b:v 1000k -g 240 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 mpeg4版  
 ffmpeg -re -rtbufsize 200M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header -me_method epzs -dia_size 1025 -pre_dia_size 1025 -b:v 1000k -g 300 -threads 0 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
@@ -162,7 +162,7 @@ FPSやTPSなどの高いビットレートが必要なゲームで低いビッ�
 -trellis 1を指定せず-mpeg_quant 1を使うと逆に画質が悪くなったりします
 
 libxvid配信設定の例  
-ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -mbd rd -b:v 1000k -g 300 -trellis 1 -me_method full -variance_aq 1 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -mbd rd -b:v 1000k -g 240 -trellis 1 -me_method full -variance_aq 1 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 mpeg4配信設定の例  
 ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -b:v 1000k -g 300 -trellis 1 -me_method epzs -mbd rd -cmp 2 -subcmp 2 -precmp 2 -dia_size 1025 -pre_dia_size 1025 -preme 2 -last_pred 3 -quantizer_noise_shaping 2 -mpeg_quant 1 -mpv_flags +skip_rd+qp_rd+cbp_rd+mv0 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
@@ -174,7 +174,7 @@ mpeg4は設定できる項目が多いので設定例を複数書いてます
 設定例5くらいが画質と速度のバランスが取れています
 
 libxvid配信設定の例  
-ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -mbd bits -b:v 1000k -g 300 -trellis 1 -me_method full -variance_aq 1 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -mbd bits -b:v 1000k -g 240 -trellis 1 -me_method full -variance_aq 1 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 mpeg4配信設定の例
 
@@ -341,7 +341,7 @@ qp=0はロスレス(無劣化)でultrafastはCPU負荷を下げるためです
 ffmpegのコマンドのbatファイルの中身は
 
 libxvid版  
-ffmpeg -i rtmp://127.0.0.1:8888/live/livestream -c:v libxvid -vtag M4S2 -flags -global_header -mbd bits -b:v 1000k -g 300 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -i rtmp://127.0.0.1:8888/live/livestream -c:v libxvid -vtag M4S2 -flags -global_header -mbd bits -b:v 1000k -g 240 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 mpeg4版  
 ffmpeg -i rtmp://127.0.0.1:8888/live/livestream -c:v mpeg4 -vtag M4S2 -flags +global_header -me_method epzs -dia_size 1025 -pre_dia_size 1025 -b:v 1000k -g 300 -threads 0 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
