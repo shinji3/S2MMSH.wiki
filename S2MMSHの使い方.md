@@ -411,21 +411,21 @@ nsv_divx.zipを解凍してnsv_coder_divx.dllをStirlingで以下のように書
 
 NSVtoolsのフォルダの中で以下の3つのファイルを作成する
 
-headers.txt
+headers.txt  
     hackme
     content-type:video/nsv
     icy-metadata:1
     icy-reset:1
 
-※nsvconfig.bat
+※nsvconfig.bat  
     nsvenc /config
 
-※nsvenc.bat
+※nsvenc.bat  
     nsvenc /cfgcap cap:0,0 sc:127.0.0.1:8001:headers.txt
 
 ffmpegのフォルダの中で以下のファイルを作成する
 
-※ffmpeg.bat
+※ffmpeg.bat  
     ffmpeg -i http://127.0.0.1:8000/stream -c copy -f matroska tcp://127.0.0.1:6665
     pause
 
