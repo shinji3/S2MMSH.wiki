@@ -356,8 +356,8 @@ nginxを起動 -> OBSで配信 -> S2MMSHでPULL接続ボタンを押す -> ffmpe
 OBS -> nginx -> ffmpeg -> S2MMSH -> Peercast
 
 ## DivXで配信する時の設定
-DivXとMP3のWMV配信に成功しましたのでやり方をメモ
-Xvidとmpeg4のWMV配信と同じようにWMPで見ることが出来ます
+DivXとMP3のWMV配信に成功しましたのでやり方をメモ  
+libxvidとmpeg4のWMV配信と同じようにWMPで見ることが出来ます
 
 ※必要なもの
 Icecast  
