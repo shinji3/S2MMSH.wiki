@@ -354,3 +354,89 @@ nginxを起動 -> OBSで配信 -> S2MMSHでPULL接続ボタンを押す -> ffmpe
 
 データの流れは  
 OBS -> nginx -> ffmpeg -> S2MMSH -> Peercast
+
+## DivXで配信する時の設定
+DivXとMP3のWMV配信に成功しましたのでやり方をメモ
+Xvidとmpeg4のWMV配信と同じようにWMPで見ることが出来ます
+
+※必要なもの
+Icecast  
+http://icecast.org/download/
+
+NSV tools  
+http://www.scvi.net/soft/NSVtools_repack.exe
+
+NSV DivX encoder - decoder plugin  
+http://www.scvi.net/soft/nsv_divx.zip
+
+LAME MP3 Encoder  
+http://www.free-codecs.com/lame_encoder_download.htm
+
+DivX codec pack  
+http://dist.divx.com/divx/codecpack/standalone/DivXInstaller.exe
+
+VC++ .NET ランタイムインストーラー  
+http://www.vector.co.jp/soft/win95/util/se353331.html
+
+SCFH DSF※SCFFだとNSV toolsで解像度を設定できないため  
+http://mosax.sakura.ne.jp/yp4g/fswiki.cgi?page=SCFH+DSF
+
+Stirling  
+http://www.vector.co.jp/soft/win95/util/se079072.html
+
+DivXとMP3のWMV配信のやり方
+
+まずS2MMSHのwikiを見て初期設定を済ませておく  
+https://github.com/shinji3/S2MMSH/wiki/S2MMSH%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9
+
+VC++ .NET ランタイムインストーラーでMSVCR70.dllをインストール※nsv_coder_divx.dllで必要  
+DivX codec packをインストール※いらないソフトがバンドルされているのでチェックを外してインストール  
+Icecastをインストール  
+SCFH DSFをインストール  
+NSV toolsをインストール
+
+LAME MP3 Encoderを解凍して中にあるlame_enc.dllをコピーして  
+NSVtoolsのフォルダの中にあるlame_enc.dllを最新のやつに置き換える
+
+nsv_divx.zipを解凍してnsv_coder_divx.dllをStirlingで以下のように書き換える  
+※ffmpegはFourCCがXVIDしか対応してないのでバイナリエディタでFourCCをDIVXからXVIDに書き換えてる
+
+    FILENAME nsv_coder_divx.dll
+    0000094E: 44 58
+    0000094F: 49 56
+    00000950: 56 49
+    00000951: 58 44
+
+書き換えたらNSVtoolsのフォルダの中にnsv_coder_divx.dllを入れる
+
+NSVtoolsのフォルダの中で以下の3つのファイルを作成する
+
+headers.txt
+    hackme
+    content-type:video/nsv
+    icy-metadata:1
+    icy-reset:1
+
+※nsvconfig.bat
+    nsvenc /config
+
+※nsvenc.bat
+    nsvenc /cfgcap cap:0,0 sc:127.0.0.1:8001:headers.txt
+
+ffmpegのフォルダの中で以下のファイルを作成する
+
+※ffmpeg.bat
+    ffmpeg -i http://127.0.0.1:8000/stream -c copy -f matroska tcp://127.0.0.1:6665
+    pause
+
+配信のやり方
+
+nsvconfig.batを実行して動画をdivxで音声はmp3になるように設定する  
+スタートメニューからRun Icecast(Console)を実行する  
+nsvenc.batを実行してエンコードを開始する  
+※nsvenc.batのcap:0,0の数字を変えることで配信するデバイスを変えることが出来ます  
+S2MMSHのPULL接続ボタンを押した後にffmpeg.batを実行します  
+あとは http://localhost:8080/ のURLを使ってPeerCastでWMV配信が出来ます
+
+データの流れは  
+nsvenc -> icecast -> ffmpeg -> S2MMSH -> Peercast
