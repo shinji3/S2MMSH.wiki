@@ -38,7 +38,7 @@ ffmpegで使えるデバイスの一覧を出力させるコマンドです
 ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 
 ※動画のビットレートの指定方法  
--b:vは平均ビットレートを指定します。-btと-minrateと-maxrateと-bufsizeはmpeg4のみ使えます。  
+-b:vは平均ビットレートを指定します。minrateと-maxrateと-bufsizeはmpeg4のみ使えます。  
 -gはキーフレームの間隔です。フレームレートの10倍が目安です。例えば30fpsなら-gは300。
 
 -threadsはスレッド数で(CPUのコア数+α)を指定するとエンコードを高速化できる。  
@@ -55,7 +55,7 @@ ffmpegのバージョンが高いと-minrateを使うと映像がバグります
 rc buffer underflowのエラーが起きたら-maxrateと-bufsizeを上げてください  
 ffmpegのコマンドに -v error を付けるとエラーメッセージだけ表示されるので rc buffer underflow のエラーが起きているか分かりやすいと思います
 
-※-btと-minrateと-maxrateと-bufsizeの例  
+※-minrateと-maxrateと-bufsizeの例  
 -b:v 1000k -minrate 1000k -maxrate 1000k -bufsize 1000k
 
 上記の例でrc buffer underflowのエラーが起きたら
@@ -63,7 +63,7 @@ ffmpegのコマンドに -v error を付けるとエラーメッセージだけ�
 ※-maxrateと-bufsizeを上げて下さい  
 -b:v 1000k -minrate 1000k -maxrate 1100k -bufsize 1100k
 
-※もしくは-b:vと-btと-minrateを下げてください  
+※もしくは-b:vと-minrateを下げてください  
 -b:v 900k -minrate 900k -maxrate 1000k -bufsize 1000k
 
 ## 配信の仕方
