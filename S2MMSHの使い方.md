@@ -52,7 +52,7 @@ ffmpegのバージョンが高いと-minrateを使うと映像がバグります
 0.0から1.0までの数値まで使えます。通常使う範囲は0.5から0.7まで。デフォルト値は0.5。  
 例 -qcomp 0.7
 
-rc buffer underflowのエラーが起きたら-maxrateと-bufsizeを上げてください  
+rc buffer underflowのエラーが起きたら-bufsizeを上げてください  
 ffmpegのコマンドに -v error を付けるとエラーメッセージだけ表示されるので rc buffer underflow のエラーが起きているか分かりやすいと思います
 
 ※-minrateと-maxrateと-bufsizeの例  
@@ -60,11 +60,11 @@ ffmpegのコマンドに -v error を付けるとエラーメッセージだけ�
 
 上記の例でrc buffer underflowのエラーが起きたら
 
-※-maxrateと-bufsizeを上げて下さい  
--b:v 1000k -minrate 1000k -maxrate 1100k -bufsize 1100k
+※-bufsizeだけを上げてください  
+-b:v 1000k -minrate 1000k -maxrate 1000k -bufsize 2000k
 
-※もしくは-b:vと-minrateを下げてください  
--b:v 900k -minrate 900k -maxrate 1000k -bufsize 1000k
+※もしくは-b:vと-minrateと-maxrateと-bufsizeを上げてください  
+-b:v 1100k -minrate 1100k -maxrate 1100k -bufsize 1100k
 
 ## 配信の仕方
 
