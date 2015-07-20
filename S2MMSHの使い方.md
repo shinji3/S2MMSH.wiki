@@ -190,19 +190,19 @@ ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video
 ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -me_method epzs -dia_size 1025 -pre_dia_size 1025 -b:v 1000k -g 300 -trellis 1 -mbd rd -preme 2 -mpeg_quant 1 -mpv_flags +skip_rd+cbp_rd+mv0 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 設定例5  
-ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -me_method epzs -dia_size 1025 -pre_dia_size 1025 -b:v 1000k -g 300 -trellis 1 -mbd rd -mpeg_quant 1 -mpv_flags +skip_rd+cbp_rd+mv0 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -me_method epzs -dia_size 1025 -pre_dia_size 1025 -b:v 1000k -g 300 -trellis 1 -mbd rd -preme 2 -mpeg_quant 1 -mpv_flags +skip_rd+cbp_rd -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 設定例6  
-ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -me_method epzs -dia_size 1025 -pre_dia_size 1025 -b:v 1000k -g 300 -trellis 1 -mbd rd -mpeg_quant 1 -mpv_flags +skip_rd+cbp_rd -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+aic -me_method epzs -dia_size 1025 -pre_dia_size 1025 -b:v 1000k -g 300 -trellis 1 -mbd rd -preme 2 -mpeg_quant 1 -mpv_flags +skip_rd+cbp_rd -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 設定例7  
-ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+aic -me_method epzs -dia_size 1025 -pre_dia_size 1025 -b:v 1000k -g 300 -trellis 1 -mbd rd -mpeg_quant 1 -mpv_flags +skip_rd+cbp_rd -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+aic -me_method epzs -dia_size 1025 -pre_dia_size 1025 -b:v 1000k -g 300 -mbd rd -preme 2 -mpv_flags +skip_rd -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 設定例8  
-ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+aic -me_method epzs -dia_size 1025 -pre_dia_size 1025 -b:v 1000k -g 300 -mbd rd -mpv_flags +skip_rd -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header -me_method epzs -dia_size 1025 -pre_dia_size 1025 -b:v 1000k -g 300 -mbd rd -preme 2 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 設定例9  
-ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header -me_method epzs -dia_size 1025 -pre_dia_size 1025 -b:v 1000k -g 300 -mbd rd -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header -me_method epzs -dia_size 1025 -pre_dia_size 1025 -b:v 1000k -g 300 -preme 2 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 その他のオプション
 
