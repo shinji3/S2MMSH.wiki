@@ -48,7 +48,7 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 ffmpegのバージョンが高いと-minrateを使うと映像がバグります。ffmpeg-20150402-git-d759844を使いましょう。
 
 -maxrateは最大ビットレートです。-b:vと同じ値を指定します。  
--bufsizeは-maxrateの1倍から数倍の値を指定します。WMEのバッファサイズの初期値は5秒なので5倍が良いかも。  
+-bufsizeは-maxrateの1倍から2倍の値を指定します。rc buffer underflowが起こりにくい2倍がオススメ。  
 -bufsizeのサイズは小さいほど-maxrateの効果が高くなりますが余り小さいとrc buffer underflowのエラーが起きます。
 
 -qcompは数値を上げればVBRよりになり、数値を下げればCBRよりになります。  
@@ -61,15 +61,12 @@ ffmpegのコマンドに -i の前に -v error を付けるとエラーメッセ
 あと-i の前に-v error -statsを付けると邪魔なPast durationが消えて便利です
 
 ※-minrateと-maxrateと-bufsizeの例  
--b:v 1000k -minrate 1000k -maxrate 1000k -bufsize 5000k
+-b:v 1000k -minrate 1000k -maxrate 1000k -bufsize 2000k
 
-上記の例でrc buffer underflowのエラーが起きたら
+上記の例でrc buffer underflowのエラーが起きまくったら
 
-※-bufsizeだけを上げてください  
--b:v 1000k -minrate 1000k -maxrate 1000k -bufsize 6000k
-
-※もしくは-b:vと-minrateと-maxrateと-bufsizeを上げてください  
--b:v 1100k -minrate 1100k -maxrate 1100k -bufsize 5500k
+※-b:vと-minrateと-maxrateと-bufsizeを上げてください  
+-b:v 1100k -minrate 1100k -maxrate 1100k -bufsize 2200k
 
 ## 配信の仕方
 
