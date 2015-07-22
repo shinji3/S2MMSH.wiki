@@ -67,7 +67,7 @@ ffmpegのコマンドに -i の前に -v error を付けるとエラーメッセ
 
 上記の例でrc buffer underflowのエラーが起きまくって動画がカクつくなら
 
-#-bufsizeを上げてください  
+※-bufsizeを上げてください  
 -b:v 1000k -bt 1000k -minrate 1000k -maxrate 1000k -bufsize 6000k
 
 ※もしくは-b:vと-minrateと-maxrateと-bufsizeを上げてください  
