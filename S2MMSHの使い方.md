@@ -44,6 +44,8 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 -threadsはスレッド数で(CPUのコア数+α)を指定するとエンコードを高速化できる。  
 -threadsを0にすると(CPUのコア数-1)が指定される。デフォルト値は0。
 
+-btはビットレートの変動幅を指定します。-b:vと同じ値を指定します。
+
 -minrateは最小ビットレートです。-b:vと同じ値を指定します。高くするとビットレートの変動幅が小さくなり-maxrateを減らせます。  
 ffmpegのバージョンが高いと-minrateを使うと映像がバグります。ffmpeg-20150402-git-d759844を使いましょう。
 
@@ -63,9 +65,12 @@ ffmpegのコマンドに -i の前に -v error を付けるとエラーメッセ
 ※-btと-minrateと-maxrateと-bufsizeの例  
 -b:v 1000k -bt 1000k -minrate 1000k -maxrate 1000k -bufsize 5000k
 
-上記の例でrc buffer underflowのエラーが起きまくったら
+上記の例でrc buffer underflowのエラーが起きまくって動画がカクつくなら
 
-※-b:vと-minrateと-maxrateと-bufsizeを上げてください  
+#-bufsizeを上げてください  
+-b:v 1000k -bt 1000k -minrate 1000k -maxrate 1000k -bufsize 6000k
+
+※もしくは-b:vと-minrateと-maxrateと-bufsizeを上げてください  
 -b:v 1100k -bt 1100k -minrate 1100k -maxrate 1100k -bufsize 5500k
 
 ## 配信の仕方
