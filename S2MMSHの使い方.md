@@ -46,7 +46,8 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 
 -btはビットレートの変動幅を指定します。-b:vと同じ値を指定します。
 
--minrateは最小ビットレートです。-b:vと同じ値を指定します。高くするとビットレートの変動幅が小さくなり-maxrateを減らせます。  
+-minrateは最小ビットレートです。-b:vと同じ値を指定します。  
+高くするとビットレートの変動幅が小さくなり-maxrateを減らせます。ようするにrc buffer underflowが少なくなります。  
 ffmpegのバージョンが高いと-minrateを使うと映像がバグります。ffmpeg-20150402-git-d759844を使いましょう。
 
 -maxrateは最大ビットレートです。-b:vと同じ値を指定します。  
