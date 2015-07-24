@@ -31,7 +31,7 @@ libxvid版
 ffmpeg -re -rtbufsize 200M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header -mbd bits -b:v 1000k -g 240 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 mpeg4版  
-ffmpeg -re -rtbufsize 200M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header -me_method epzs -dia_size 1025 -pre_dia_size 1025 -b:v 1000k -g 300 -threads 0 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 200M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header -me_range 128 -b:v 1000k -g 300 -threads 0 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 ※最新のffmpegのバグ回避のための設定  
 上の「必要なものをダウンロード」から最新のffmpegとffmpeg-20150402-git-d759844をダウンロード  
@@ -99,19 +99,10 @@ libxvidの場合
 -vtag M4S2 -flags -global_header -mbd bits
 
 mpeg4の場合  
--vtag M4S2 -flags +global_header -me_method epzs -dia_size 1025 -pre_dia_size 1025
+-vtag M4S2 -flags +global_header -me_range 128
 
 WMP11以下で画面のチラつきを無くすには  
 libxvidの場合は-mbd bitsか-mbd rdを入れます。-mbd rdは重いので-mbd bitsを推奨
-
-mpeg4の場合は  
--me_method epzs -dia_size 1025 -pre_dia_size 1025  
-か  
--me_method zero -dia_size 1025 -pre_dia_size 1025  
-を入れます。
-
--me_method zeroは画質が悪いので、-me_method epzsを推奨  
--dia_sizeと-pre_dia_sizeは1025から1028の数値を入れます。1025が一番軽いので1025を推奨
 
 ### ffmpegで以下のコマンドは必ず入れないこと
 入れると(Advanced Simple Profile)になりWMP11以下で再生出来ないです
@@ -362,7 +353,7 @@ libxvid版
 ffmpeg -i rtmp://127.0.0.1:8888/live/livestream -c:v libxvid -vtag M4S2 -flags -global_header -mbd bits -b:v 1000k -g 240 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 mpeg4版  
-ffmpeg -i rtmp://127.0.0.1:8888/live/livestream -c:v mpeg4 -vtag M4S2 -flags +global_header -me_method epzs -dia_size 1025 -pre_dia_size 1025 -b:v 1000k -g 300 -threads 0 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -i rtmp://127.0.0.1:8888/live/livestream -c:v mpeg4 -vtag M4S2 -flags +global_header -me_range 128 -b:v 1000k -g 300 -threads 0 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 ffmpegのbatを起動させるときによく失敗したのですが、  
 interleave  on;をnginx.confに追加したら失敗することが無くなりました
