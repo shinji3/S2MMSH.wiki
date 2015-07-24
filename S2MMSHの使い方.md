@@ -164,6 +164,7 @@ http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpe
 
 mpeg4の時に-mbd rdは綺麗だけどビットレートが足りない時にブロックノイズだらけになるので  
 よく動く動画を配信する時は-mbd rdの代わりに-mbd simple -mbcmp 6を使って下さい
+-preme 2と-last_pred 3を入れればだいぶノイズがマシになるみたいです
 
 -mpeg_quant 1はmpeg4しか使えませんが画質に与える影響が大きいので-trellis 1を指定してる場合は指定推奨  
 -trellis 1を指定せず-mpeg_quant 1を使うと逆に画質が悪くなったりします
