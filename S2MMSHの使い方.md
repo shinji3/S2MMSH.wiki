@@ -42,7 +42,7 @@ ffmpegのbatは最新のffmpeg
 ffmpeg直接修正経由の配信の場合は  
 S2MMSHのffmpegパスは最新のffmpeg
 
-最新のffmpegを使っても-minrateを指定して映像が変にならなかったら成功
+最新のffmpegを使っても-minrateを指定しても映像が変にならなかったら成功
 
 ※動画デバイスと音声デバイスは自分にあったものを入力して下さい  
 ffmpegで使えるデバイスの一覧を出力させるコマンドです  
