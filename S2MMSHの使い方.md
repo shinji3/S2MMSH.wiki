@@ -141,9 +141,9 @@ https://www.modern.ie/ja-jp/virtualization-tools
 
 ## libxvidとmpeg4の違い
 
-mpeg4を使って下さい。libxvidはレートコントロールが出来ないので配信に使うのは難しいです
+mpeg4を使って下さい。libxvidはレートコントロールが出来ないので配信に使うのは難しいです  
 mpeg4はマルチスレッドなのでシングルスレッドのlibxvidよりも速いです  
-mpeg4はlibxvidよりもffmpegが強制終了しにくいです
+mpeg4はlibxvidよりもffmpegが強制終了しにくいです  
 mpeg4はWMP11以下でも映像がチラつきません
 
 ## 最適な解像度について
