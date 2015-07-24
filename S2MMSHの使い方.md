@@ -96,13 +96,14 @@ ffmpegをキーボードのQで終了出来ないのでDirectShowが開放でき
 入れないと再生出来ないことが有ります
 
 libxvidの場合  
--vtag M4S2 -flags -global_header -mbd bits
+-vtag M4S2 -flags -global_header
 
 mpeg4の場合  
 -vtag M4S2 -flags +global_header -me_range 128
 
 WMP11以下で画面のチラつきを無くすには  
-libxvidの場合は-mbd bitsか-mbd rdを入れます。-mbd rdは重いので-mbd bitsを推奨
+mpeg4の場合は-me_range 128を入れます。  
+libxvidの場合はチラつくのは仕方がないと諦めましょう。
 
 ### ffmpegで以下のコマンドは必ず入れないこと
 入れると(Advanced Simple Profile)になりWMP11以下で再生出来ないです
