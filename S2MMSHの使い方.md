@@ -33,6 +33,12 @@ ffmpeg -re -rtbufsize 200M -f dshow -framerate ntsc -i video="動画デバイス
 mpeg4版  
 ffmpeg -re -rtbufsize 200M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header -me_method epzs -dia_size 1025 -pre_dia_size 1025 -b:v 1000k -g 300 -threads 0 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
+※最新のffmpegのバグ回避のための設定  
+上の「必要なものをダウンロード」から最新のffmpegとffmpeg-20150402-git-d759844をダウンロード  
+tcp経由の配信の場合はS2MMSHのffmpegパスはffmpeg-20150402-git-d759844 ffmpegのbatは最新のffmpeg  
+ffmpeg直接修正経由の配信の場合はS2MMSHのffmpegパスは最新のffmpeg  
+最新のffmpegを使っても-minrateを指定して映像が変にならなかったら成功
+
 ※動画デバイスと音声デバイスは自分にあったものを入力して下さい  
 ffmpegで使えるデバイスの一覧を出力させるコマンドです  
 ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
