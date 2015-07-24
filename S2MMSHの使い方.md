@@ -141,10 +141,10 @@ https://www.modern.ie/ja-jp/virtualization-tools
 
 ## libxvidとmpeg4の違い
 
+mpeg4を使って下さい。libxvidはレートコントロールが出来ないので配信に使うのは難しいです
 mpeg4はマルチスレッドなのでシングルスレッドのlibxvidよりも速いです  
-mpeg4はビットレートが足りない時にlibxvidよりブロックノイズが出やすいです  
-mpeg4はlibxvidと違って最大ビットレートを指定出来るので制限しやすいです  
 mpeg4はlibxvidよりもffmpegが強制終了しにくいです
+mpeg4はWMP11以下でも映像がチラつきません
 
 ## 最適な解像度について
 
@@ -153,14 +153,6 @@ https://lunatilia.wordpress.com/knowledge/dtv/
 
 16の倍数を推奨する理由は下記にURLを参照  
 http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpeg4#df8b8b84
-
-2Dのゲームなら、それほどビットレートが必要じゃないので低い解像度で高いビットレートでも大丈夫ですが  
-FPSやTPSなどの高いビットレートが必要なゲームで低いビットレートで解像度が高いと、よく動く場面でブロックノイズが出ます
-  
-高いビットレートが必要なゲームで動画のビットレートが1000kbpsでフレームレートが30fpsなら最適な解像度は  
-アスペクト比が4:3の場合は640x480  
-アスペクト比が16:9の場合は768x432  
-が大体の目安です
 
 ## 配信設定の例
 
