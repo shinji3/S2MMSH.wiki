@@ -36,11 +36,11 @@ ffmpeg -re -rtbufsize 200M -f dshow -framerate ntsc -i video="動画デバイス
 ※最新のffmpegのバグ回避のための設定  
 上の「必要なものをダウンロード」から最新のffmpegとffmpeg-20150402-git-d759844をダウンロード  
 tcp経由の配信の場合は  
-S2MMSHのffmpegパスはffmpeg-20150402-git-d759844  
-ffmpegのbatは最新のffmpeg  
+S2MMSHのffmpegパスはffmpeg-20150402-git-d759844を使う  
+ffmpegのbatは最新のffmpegを使う
 
 ffmpeg直接修正経由の配信の場合は  
-S2MMSHのffmpegパスは最新のffmpeg
+S2MMSHのffmpegパスは最新のffmpegを使う
 
 最新のffmpegを使っても-minrateを指定しても映像が変にならなかったら成功
 
