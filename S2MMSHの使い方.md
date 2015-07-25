@@ -162,12 +162,14 @@ http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpe
 初期設定に書いてある配信設定例はオプションを必要最低限入れたのものです  
 以下の配信設定例はオプションを必要以上入れたものなので参考にして下さい
 
--nrはノイズリダクションで強く掛けるほど必要なビットレートを少なくすることが出来ますが、  
-強く掛け過ぎると動画がボケボケになります。通常使う範囲は0-600まで。
+-cmp 2 -subcmp 2 -precmp 2はビットレートを下げる効果は無いけど画質が上がるみたいです
 
 mpeg4の時に-mbd rdは綺麗だけどビットレートが足りない時にブロックノイズだらけになるので  
 よく動く動画を配信する時は-mbd rdの代わりに-mbd simple -mbcmp 6を使って下さい
--preme 2と-last_pred 3を入れればだいぶノイズがマシになるみたいです
+もしくは-preme 2と-last_pred 3を入れればビットレートが足りない時でもノイズが減ってだいぶ見れる画質になります
+
+-nrはノイズリダクションで強く掛けるほど必要なビットレートを少なくすることが出来ますが、  
+強く掛け過ぎると動画がボケボケになります。通常使う範囲は0-600まで。
 
 libxvid配信設定の例  
 ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -mbd rd -b:v 1000k -g 240 -trellis 1 -me_method full -variance_aq 1 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
