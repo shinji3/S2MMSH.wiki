@@ -28,7 +28,7 @@ ffmpegパスの右側にある参照ボタンを押してffmpeg.exeを指定し�
 ffmpegのbatファイルを作成して下のようなコマンドを書き込んで下さい
 
 libxvid版  
-ffmpeg -re -rtbufsize 200M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header -mbd bits -b:v 1000k -g 240 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 200M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header -b:v 1000k -g 240 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 mpeg4版  
 ffmpeg -re -rtbufsize 200M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header -me_range 128 -b:v 1000k -g 300 -threads 0 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
@@ -364,7 +364,7 @@ qp=0はロスレス(無劣化)でultrafastはCPU負荷を下げるためです
 ffmpegのコマンドのbatファイルの中身は
 
 libxvid版  
-ffmpeg -i rtmp://127.0.0.1:8888/live/livestream -c:v libxvid -vtag M4S2 -flags -global_header -mbd bits -b:v 1000k -g 240 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -i rtmp://127.0.0.1:8888/live/livestream -c:v libxvid -vtag M4S2 -flags -global_header -b:v 1000k -g 240 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 mpeg4版  
 ffmpeg -i rtmp://127.0.0.1:8888/live/livestream -c:v mpeg4 -vtag M4S2 -flags +global_header -me_range 128 -b:v 1000k -g 300 -threads 0 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
