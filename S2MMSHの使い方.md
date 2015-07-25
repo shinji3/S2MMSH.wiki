@@ -48,6 +48,9 @@ S2MMSHのffmpegパスは最新のffmpegを使う
 ffmpegで使えるデバイスの一覧を出力させるコマンドです  
 ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 
+-video_sizeは入力解像度で-sは出力解像度です。  
+-framerateは入力フレームレートで-rは出力フレームレートです。
+
 ※動画のビットレートの指定方法  
 -b:vは平均ビットレートを指定します。minrateと-maxrateと-bufsizeはmpeg4のみ使えます。  
 -gはキーフレームの間隔です。フレームレートの10倍が目安です。例えば30fpsなら-gは300。
