@@ -166,9 +166,6 @@ mpeg4の時に-mbd rdは綺麗だけどビットレートが足りない時に�
 よく動く動画を配信する時は-mbd rdの代わりに-mbd simple -mbcmp 6を使って下さい
 -preme 2と-last_pred 3を入れればだいぶノイズがマシになるみたいです
 
--mpeg_quant 1はmpeg4しか使えませんが画質に与える影響が大きいので-trellis 1を指定してる場合は指定推奨  
--trellis 1を指定せず-mpeg_quant 1を使うと逆に画質が悪くなったりします
-
 libxvid配信設定の例  
 ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -mbd rd -b:v 1000k -g 240 -trellis 1 -me_method full -variance_aq 1 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
