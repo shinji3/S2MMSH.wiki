@@ -191,6 +191,9 @@ ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video
 
 mpeg4配信設定の例
 
+設定例0  
+ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -dia_size 4 -pre_dia_size 4 -b:v 1000k -bt 1000k -minrate 1000k -maxrate 1000k -bufsize 5000k -g 300 -qcomp 0.7 -trellis 1 -mbd rd -mbcmp 6 -cmp 2 -subcmp 2 -precmp 2 -preme 2 -last_pred 3 -mpeg_quant 1 -mpv_flags +skip_rd+cbp_rd+mv0 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+
 設定例1  
 ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -b:v 1000k -bt 1000k -minrate 1000k -maxrate 1000k -bufsize 5000k -g 300 -qcomp 0.7 -trellis 1 -mbd rd -mbcmp 6 -cmp 2 -subcmp 2 -precmp 2 -preme 2 -last_pred 3 -mpeg_quant 1 -mpv_flags +skip_rd+cbp_rd+mv0 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
