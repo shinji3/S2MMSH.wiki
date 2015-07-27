@@ -167,7 +167,10 @@ http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpe
 mpeg4の時に-mbd rdは綺麗だけどビットレートが足りない時にブロックノイズだらけになるので  
 よく動く動画を配信する時は-mbd rdの代わりに-mbd simple -mbcmp 6を使って下さい
 
--mbd simpleを使っている時は-mpv_flags +mv0を使うと逆効果です。
+mpeg4の時に-mpeg_quant 1は綺麗だけどビットレートが足りない時にノイズがちょっぴり増えます  
+よく動く動画を配信する時は-mpeg_quant 1の代わりに-mpeg_quant 0を使って下さい
+
+-mbd simpleを使っている時は-mpv_flags +mv0を使うと逆効果です。  
 -mbd bitsを使っている時は-mpv_flags +skip_rdを使うと逆効果です。
 
 -nrはノイズリダクションで強く掛けるほど必要なビットレートを少なくすることが出来ますが、  
