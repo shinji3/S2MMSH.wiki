@@ -166,7 +166,6 @@ http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpe
 
 mpeg4の時に-mbd rdは綺麗だけどビットレートが足りない時にブロックノイズだらけになるので  
 よく動く動画を配信する時は-mbd rdの代わりに-mbd simple -mbcmp 6を使って下さい
-もしくは-preme 2と-last_pred 3を入れればビットレートが足りない時でもノイズが減ってだいぶ見れる画質になります
 
 -mbd simpleを使っている時は-mpv_flags +mv0を使うと逆効果です。
 -mbd bitsを使っている時は-mpv_flags +skip_rdを使うと逆効果です。
