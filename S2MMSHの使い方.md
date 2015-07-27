@@ -165,7 +165,8 @@ http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpe
 -cmp 2 -subcmp 2 -precmp 2はビットレートを下げる効果は無いけど画質が上がるみたいです
 
 mpeg4の時に-mbd rdは綺麗だけどビットレートが足りない時にブロックノイズだらけになるので  
-よく動く動画を配信する時は-mbd rdの代わりに-mbd simple -mbcmp 6を使って下さい
+よく動く動画を配信する時は-mbd rdの代わりに-mbd simple -mbcmp 6を使って下さい  
+もしくは-preme 2と-last_pred 3を入れればビットレートが足りない時でもノイズが減ってだいぶ見れる画質になります
 
 mpeg4の時に-mpeg_quant 1は綺麗だけどビットレートが足りない時にノイズがちょっぴり増えます  
 よく動く動画を配信する時は-mpeg_quant 1の代わりに-mpeg_quant 0を使って下さい
