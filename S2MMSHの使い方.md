@@ -162,7 +162,7 @@ http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpe
 初期設定に書いてある配信設定例はオプションを必要最低限入れたのものです  
 以下の配信設定例はオプションを必要以上入れたものなので参考にして下さい
 
---subcmp 2 cmp 2 -precmp 2はビットレートを下げる効果は無いけど画質が上がるみたいです
+-cmp 2 -precmp 2 -subcmp 2はビットレートを下げる効果は無いけど画質が上がるみたいです
 
 mpeg4の時に-mbd rdは綺麗だけどビットレートが足りない時にブロックノイズだらけになるので  
 よく動く動画を配信する時は-mbd rdの代わりに-mbd simple -mbcmp 6を使って下さい  
@@ -181,7 +181,7 @@ libxvid配信設定の例
 ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -mbd rd -b:v 1000k -g 240 -trellis 1 -me_method full -variance_aq 1 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 mpeg4配信設定の例  
-ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -dia_size 4 -pre_dia_size 4 -b:v 1000k -bt 1000k -minrate 1000k -maxrate 1000k -bufsize 5000k -g 300 -qcomp 0.7 -trellis 1 -mbd rd -mbcmp 6 -subcmp 2 -cmp 2 -precmp 2 -preme 2 -last_pred 3 -quantizer_noise_shaping 2 -mpeg_quant 1 -nr 200 -mpv_flags +skip_rd+qp_rd+cbp_rd+mv0 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -dia_size 4 -pre_dia_size 4 -b:v 1000k -bt 1000k -minrate 1000k -maxrate 1000k -bufsize 5000k -g 300 -qcomp 0.7 -trellis 1 -mbd rd -mbcmp 6 -cmp 2 -precmp 2 -subcmp 2 -preme 2 -last_pred 3 -quantizer_noise_shaping 2 -mpeg_quant 1 -nr 200 -mpv_flags +skip_rd+qp_rd+cbp_rd+mv0 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 上記の例で重い場合は下記の例を試してみて下さい。下記の例は作者のオススメ設定です  
 特にこだわりが無ければ作者のオススメ設定をコピるだけでそれなりに綺麗にエンコ出来ます  
@@ -194,13 +194,13 @@ ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video
 mpeg4配信設定の例
 
 設定例1  
-ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -b:v 1000k -bt 1000k -minrate 1000k -maxrate 1000k -bufsize 5000k -g 300 -qcomp 0.7 -trellis 1 -mbd simple -mbcmp 6 -subcmp 2 -cmp 2 -precmp 2 -preme 2 -last_pred 3 -mpeg_quant 0 -mpv_flags +cbp_rd -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -b:v 1000k -bt 1000k -minrate 1000k -maxrate 1000k -bufsize 5000k -g 300 -qcomp 0.7 -trellis 1 -mbd simple -mbcmp 6 -cmp 2 -precmp 2 -subcmp 2 -preme 2 -last_pred 3 -mpeg_quant 0 -mpv_flags +cbp_rd -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 設定例2  
-ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -b:v 1000k -bt 1000k -minrate 1000k -maxrate 1000k -bufsize 5000k -g 300 -qcomp 0.7 -trellis 1 -mbd simple -mbcmp 6 -subcmp 2 -cmp 2 -preme 2 -last_pred 3 -mpeg_quant 0 -mpv_flags +cbp_rd -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -b:v 1000k -bt 1000k -minrate 1000k -maxrate 1000k -bufsize 5000k -g 300 -qcomp 0.7 -trellis 1 -mbd simple -mbcmp 6 -cmp 2 -precmp 2 -preme 2 -last_pred 3 -mpeg_quant 0 -mpv_flags +cbp_rd -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 設定例3  
-ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -b:v 1000k -bt 1000k -minrate 1000k -maxrate 1000k -bufsize 5000k -g 300 -qcomp 0.7 -trellis 1 -mbd simple -mbcmp 6 -subcmp 2 -preme 2 -last_pred 3 -mpeg_quant 0 -mpv_flags +cbp_rd -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -b:v 1000k -bt 1000k -minrate 1000k -maxrate 1000k -bufsize 5000k -g 300 -qcomp 0.7 -trellis 1 -mbd simple -mbcmp 6 -cmp 2 -preme 2 -last_pred 3 -mpeg_quant 0 -mpv_flags +cbp_rd -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 設定例4  
 ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -b:v 1000k -bt 1000k -minrate 1000k -maxrate 1000k -bufsize 5000k -g 300 -qcomp 0.7 -trellis 1 -mbd simple -mbcmp 6 -preme 2 -last_pred 3 -mpeg_quant 0 -mpv_flags +cbp_rd -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
