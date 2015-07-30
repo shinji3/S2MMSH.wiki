@@ -172,7 +172,7 @@ mpeg4の時に-mpeg_quant 1は綺麗だけどビットレートが足りない�
 よく動く動画を配信する時は-mpeg_quant 1の代わりに-mpeg_quant 0を使って下さい
 
 -mbd simpleを使っている時は-mpv_flags +mv0を使うと逆効果です。  
--mbd bitsを使っている時は-mpv_flags +skip_rdを使うと逆効果です。
+-mbd bitsを使っている時は-mpv_flags +skip_rdを使うと逆効果です。  
 -mbd rdか-mbd bitsか-mbd simple -mbcmp 6を使っていない時は-flags +mv4使うと逆効果です。
 
 -nrはノイズリダクションで強く掛けるほど必要なビットレートを少なくすることが出来ますが、  
@@ -187,7 +187,8 @@ ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video
 上記の例で重い場合は下記の例を試してみて下さい。下記の例は作者のオススメ設定です  
 特にこだわりが無ければ作者のオススメ設定をコピるだけでそれなりに綺麗にエンコ出来ます  
 mpeg4は設定できる項目が多いので設定例を複数書いてます  
-設定例の数字が上がるほど軽い設定です。上から順に試しましょう。
+設定例の数字が上がるほど軽い設定です。上から順に試しましょう。  
+作者のオススメは設定例3です
 
 libxvid配信設定の例  
 ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -mbd bits -b:v 1000k -g 240 -trellis 1 -me_method full -variance_aq 1 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
