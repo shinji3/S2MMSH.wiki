@@ -53,7 +53,7 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 
 ※動画のビットレートの指定方法  
 -b:vは平均ビットレートを指定します。minrateと-maxrateと-bufsizeはmpeg4のみ使えます。  
--gはキーフレームの間隔です。フレームレートの10倍が目安です。例えば30fpsなら-gは300
+-gはキーフレームの間隔です。フレームレートの10倍が目安です。例えば30fpsなら-gは300  
 -keyint_minはキーフレームの最小の間隔です。フレームレートの2分の1が目安です。例えば30fpsなら-keyint_minは15
 
 -threadsはスレッド数で(CPUのコア数+α)を指定するとエンコードを高速化できる。  
