@@ -173,6 +173,7 @@ mpeg4の時に-mpeg_quant 1は綺麗だけどビットレートが足りない�
 
 -mbd simpleを使っている時は-mpv_flags +mv0を使うと逆効果です。  
 -mbd bitsを使っている時は-mpv_flags +skip_rdを使うと逆効果です。
+-mbd rdか-mbd bitsか-mbd simple -mbcmp 6を使っていない時は-flags +mv4使うと逆効果です。
 
 -nrはノイズリダクションで強く掛けるほど必要なビットレートを少なくすることが出来ますが、  
 強く掛け過ぎると動画がボケボケになります。通常使う範囲は0-600まで。
