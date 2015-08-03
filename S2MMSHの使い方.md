@@ -159,9 +159,6 @@ http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpe
 初期設定に書いてある配信設定例はオプションを必要最低限入れたのものです  
 以下の配信設定例はオプションを必要以上入れたものなので参考にして下さい
 
--mbcmp 3 -cmp 3 -subcmp 3 -precmp 3は実写向けです  
--mbcmp 2 -cmp 2 -subcmp 2 -precmp 2はアニメ向けです
-
 -luma_elim_threshold -4 -chroma_elim_threshold 9は実写向けです  
 -luma_elim_threshold 0 -chroma_elim_threshold 0はアニメ向けです
 
