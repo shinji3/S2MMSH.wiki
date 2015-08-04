@@ -159,15 +159,9 @@ http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpe
 初期設定に書いてある配信設定例はオプションを必要最低限入れたのものです  
 以下の配信設定例はオプションを必要以上入れたものなので参考にして下さい
 
--luma_elim_threshold -4 -chroma_elim_threshold 9は実写向けです  
--luma_elim_threshold 0 -chroma_elim_threshold 0はアニメ向けです
-
-mpeg4の時に-mbd rdは綺麗だけどビットレートが足りない時にブロックノイズだらけになるので  
-よく動く動画を配信する時は-mbd rdの代わりに-mbd simpleを使って下さい  
-もしくは-preme 2と-last_pred 3を入れればビットレートが足りない時でもノイズが減ってだいぶ見れる画質になります
-
-mpeg4の時に-mpeg_quant 1は綺麗だけどビットレートが足りない時にノイズがちょっぴり増えます  
-よく動く動画を配信する時は-mpeg_quant 1の代わりに-mpeg_quant 0を使って下さい
+-luma_elim_threshold -4 -chroma_elim_threshold 9は実写向けです。  
+-luma_elim_threshold 0 -chroma_elim_threshold 0はアニメ向けです。  
+-luma_elim_threshold 0 -chroma_elim_threshold 0がデフォルト値です。
 
 -mbd simpleを使っている時は-mpv_flags +mv0を使うと逆効果です。  
 -mbd bitsを使っている時は-mpv_flags +skip_rdを使うと逆効果です。  
