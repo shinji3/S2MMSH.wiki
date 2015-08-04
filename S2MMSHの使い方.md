@@ -159,10 +159,6 @@ http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpe
 初期設定に書いてある配信設定例はオプションを必要最低限入れたのものです  
 以下の配信設定例はオプションを必要以上入れたものなので参考にして下さい
 
--luma_elim_threshold -4 -chroma_elim_threshold 9は実写向けです。  
--luma_elim_threshold 0 -chroma_elim_threshold 0はアニメ向けです。  
--luma_elim_threshold 0 -chroma_elim_threshold 0がデフォルト値です。
-
 -mbd simpleを使っている時は-mpv_flags +mv0を使うと逆効果です。  
 -mbd bitsを使っている時は-mpv_flags +skip_rdを使うと逆効果です。  
 -mbd rdか-mbd bitsか-mbd simple -mbcmp 6を使っていない時は-flags +mv4使うと逆効果です。
