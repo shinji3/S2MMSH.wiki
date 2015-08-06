@@ -159,6 +159,10 @@ http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpe
 初期設定に書いてある配信設定例はオプションを必要最低限入れたのものです  
 以下の配信設定例はオプションを必要以上入れたものなので参考にして下さい
 
+ブロックノイズが目立つ場合は-last_predに大きい値を指定して下さい。  
+-last_predの値が大きければ大きいほど効果が有ります。  
+-preme 2もそこそこブロックノイズに効果が有ります。
+
 -mbd simpleを使っている時は-mpv_flags +mv0を使うと逆効果です。  
 -mbd bitsを使っている時は-mpv_flags +skip_rdを使うと逆効果です。  
 -mbd rdか-mbd bitsか-mbd simple -mbcmp 6を使っていない時は-flags +mv4使うと逆効果です。
