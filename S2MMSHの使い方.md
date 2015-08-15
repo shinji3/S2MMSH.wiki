@@ -232,7 +232,7 @@ ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video
 ## SSIMとPSNRのチェック方法
 
     ffmpeg -i input.mp4 -c:v mpeg4 -vtag M4S2 -flags +global_header -me_range 128 -b:v 1000k -g 300 -threads 0 -an -f asf output.asf
-    ffmpeg -i input.mp4 -i output.asf -lavfi "ssim;[0:v][1:v]psnr" -f null -
+    ffmpeg -i input.mp4 -i output.asf -lavfi "ssim;[0:v][1:v]psnr" -an -f null -
     pause
 
 ## なんでも実況Vで配信する時の注意点
