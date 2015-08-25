@@ -377,7 +377,7 @@ OBS -> nginx -> ffmpeg -> S2MMSH -> Peercast
 DivXとMP3のWMV配信に成功しましたのでやり方をメモ  
 libxvidとmpeg4のWMV配信と同じようにWMPで見ることが出来ます
 
-※必要なもの
+※必要なもの  
 Icecast  
 http://icecast.org/download/
 
