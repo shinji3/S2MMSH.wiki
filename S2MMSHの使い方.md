@@ -168,13 +168,7 @@ http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpe
 -nrはノイズリダクションで強く掛けるほど必要なビットレートを少なくすることが出来ますが、  
 強く掛け過ぎると動画がボケボケになります。通常使う範囲は0-600まで。
 
-libxvid配信設定の例  
-ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -mbd rd -b:v 1000k -g 240 -trellis 1 -me_method full -variance_aq 1 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
-
-mpeg4配信設定の例  
-ffmpeg -re -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -dia_size 4 -pre_dia_size 4 -b:v 1000k -minrate 1000k -maxrate 1000k -bufsize 10000k -g 300 -sc_threshold -10000 -qcomp 0.7 -qblur 0.3 -qsquish 1 -trellis 1 -mbd rd -mbcmp 6 -cmp 2 -subcmp 2 -precmp 2 -preme 2 -last_pred 4 -quantizer_noise_shaping 2 -mpeg_quant 1 -nr 200 -mpv_flags +skip_rd+qp_rd+cbp_rd+mv0 -luma_elim_threshold -4 -chroma_elim_threshold 9 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
-
-上記の例で重い場合は下記の例を試してみて下さい。下記の例は作者のオススメ設定です  
+配信設定は下記の例を試してみて下さい。下記の例は作者のオススメ設定です  
 特にこだわりが無ければ作者のオススメ設定をコピるだけでそれなりに綺麗にエンコ出来ます  
 mpeg4は設定できる項目が多いので設定例を複数書いてます  
 設定例の数字が上がるほど軽い設定です。上から順に試しましょう。
