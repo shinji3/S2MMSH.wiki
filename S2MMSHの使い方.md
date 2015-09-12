@@ -371,7 +371,8 @@ S2MMSHを使えばWMV(H264+AAC)配信が出来るんだけど
 WMV(H264+AAC)配信をしてもWMPで再生が出来なかったんだよね
 
 でもWMV(H264+AAC)配信がWMPで再生できるコーデックを見つけました。  
-AXIS H.264 Video Decoder（最新verは5.0.12.0）と AXIS AAC Audio Decoder（最新verは4.0.0.0）です  
+AXIS H.264 Video Decoder（最新verは5.0.12.0）と  
+AXIS AAC Audio Decoder（最新verは4.0.0.0）です  
 両方ともインストールをすれば、WMPでWMV(H264+AAC)配信が視聴することが出来ます。
 
 上の項目にある「OBSで配信する時の設定」にある「OBSの放送設定」まで済ませます。  
