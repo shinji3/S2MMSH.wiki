@@ -365,6 +365,37 @@ nginxを起動 -> OBSで配信 -> S2MMSHでPULL接続ボタンを押す -> ffmpe
 データの流れは  
 OBS -> nginx -> ffmpeg -> S2MMSH -> Peercast
 
+## OBSで配信する時の設定(H.264+AAC or MP3)
+
+S2MMSHを使えばWMV(H264+AAC)配信が出来るんだけど  
+WMV(H264+AAC)配信をしてもWMPで再生が出来なかったんだよね
+
+でもWMV(H264+AAC)配信がWMPで再生できるコーデックを見つけました。  
+AXIS H.264 Video Decoder（最新verは5.0.12.0）と AXIS AAC Audio Decoder（最新verは4.0.0.0）です  
+両方ともインストールをすれば、WMPでWMV(H264+AAC)配信が視聴することが出来ます。
+
+上の項目にある「OBSで配信する時の設定」にある「OBSの放送設定」まで済ませます。  
+エンコードの設定はデフォルトでも良いです。音声はAACでもMP3でも出来ます。
+
+次はS2MMSHの設定です
+
+ffmpegコマンド直接修正の場合は  
+-v error -i rtmp://127.0.0.1:8888/live/livestream -c copy -bsf:v h264_mp4toannexb -f asf_stream -map 0:a -map 0:v -
+
+TCP経由（BATファイル）の場合は  
+ffmpeg -stats -v error -i rtmp://127.0.0.1:8888/live/livestream -c copy -bsf:v h264_mp4toannexb -f mpegts -map 0:a -map 0:v tcp://127.0.0.1:6665
+
+次は配信手順の説明です
+
+ffmpegコマンド直接修正の配信手順は  
+nginxを起動 -> OBSで配信 -> S2MMSHでPULL接続ボタンを押す -> PeercastもしくはKagamin2で配信
+
+TCP経由（BATファイル）の場合は  
+nginxを起動 -> OBSで配信 -> S2MMSHでPULL接続ボタンを押す -> ffmpegのbatを起動 -> PeercastもしくはKagamin2で配信
+
+データの流れは  
+OBS -> nginx -> ffmpeg -> S2MMSH -> PeercastもしくはKagamin2
+
 ## DivXで配信する時の設定
 DivXとMP3のWMV配信に成功しましたのでやり方をメモ  
 libxvidとmpeg4のWMV配信と同じようにWMPで見ることが出来ます
