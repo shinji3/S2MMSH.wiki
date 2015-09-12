@@ -396,6 +396,9 @@ nginxを起動 -> OBSで配信 -> S2MMSHでPULL接続ボタンを押す -> ffmpe
 データの流れは  
 OBS -> nginx -> ffmpeg -> S2MMSH -> PeercastもしくはKagamin2
 
+おまけでffmpegだけで配信をするコマンド例  
+ffmpeg -re -rtbufsize 200M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -preset ultrafast -b:v 1000k -c:a aac -strict -2 -b:a 128k -f mpegts -map 0:a -map 0:v tcp://127.0.0.1:6665
+
 ## DivXで配信する時の設定
 DivXとMP3のWMV配信に成功しましたのでやり方をメモ  
 libxvidとmpeg4のWMV配信と同じようにWMPで見ることが出来ます
