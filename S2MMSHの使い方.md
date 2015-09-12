@@ -391,7 +391,7 @@ ffmpeg -stats -v error -i rtmp://127.0.0.1:8888/live/livestream -c copy -bsf:v h
 ffmpegコマンド直接修正の配信手順は  
 nginxを起動 -> OBSで配信 -> S2MMSHでPULL接続ボタンを押す -> PeercastもしくはKagamin2で配信
 
-TCP経由（BATファイル）の場合は  
+TCP経由（BATファイル）の配信手順は  
 nginxを起動 -> OBSで配信 -> S2MMSHでPULL接続ボタンを押す -> ffmpegのbatを起動 -> PeercastもしくはKagamin2で配信
 
 ※Kagamin2の場合はPUSH接続でも出来ます
