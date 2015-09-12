@@ -394,6 +394,8 @@ nginxを起動 -> OBSで配信 -> S2MMSHでPULL接続ボタンを押す -> Peerc
 TCP経由（BATファイル）の場合は  
 nginxを起動 -> OBSで配信 -> S2MMSHでPULL接続ボタンを押す -> ffmpegのbatを起動 -> PeercastもしくはKagamin2で配信
 
+※Kagamin2の場合はPUSH接続でも出来ます
+
 データの流れは  
 OBS -> nginx -> ffmpeg -> S2MMSH -> PeercastもしくはKagamin2
 
