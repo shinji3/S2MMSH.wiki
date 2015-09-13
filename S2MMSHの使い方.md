@@ -288,7 +288,7 @@ nginxのconfフォルダの中にnginx.confを作成して入れてください
     
     rtmp {
         server {
-            listen 8888;
+            listen 1935;
     
             application live {
                 live on;
@@ -306,16 +306,16 @@ nginxのconfフォルダの中にnginx.confを作成して入れてください
                 allow play 10.0.0.0/8;
                 deny play all;
     
-                #push rtmp://127.0.0.1:8888/live/livestream;
+                #push rtmp://127.0.0.1:1935/live/livestream;
             }
         }
     }
 
 OBSでWMV配信するだけなら使わない機能ですが便利なので説明します  
 nginxには配信機能があって複数のライブ配信サイトに同時配信出来ます  
-nginx.confの#push rtmp://127.0.0.1:8888/live/livestream;  
+nginx.confの#push rtmp://127.0.0.1:1935/live/livestream;  
 のコメントアウトを外して※#pushをpushにする  
-rtmp://127.0.0.1:8888/live/livestreamの部分を  
+rtmp://127.0.0.1:1935/live/livestreamの部分を  
 配信するサイトのrtmpサーバーのURLにすれば配信することが出来ます  
 pushは複数書くことが出来るので同時配信が出来ます
 
@@ -333,7 +333,7 @@ https://github.com/arut/nginx-rtmp-module/wiki
 ※終了できない場合はタスクマネージャーから終了して下さい
 
 OBSの放送設定の設定は  
-サーバー：rtmp://127.0.0.1:8888/live  
+サーバー：rtmp://127.0.0.1:1935/live  
 プレイパス/ストリームキー：livestream  
 
 OBSのエンコードの設定は  
@@ -351,10 +351,10 @@ qp=0はロスレス(無劣化)でultrafastはCPU負荷を下げるためです
 ffmpegのコマンドのbatファイルの中身は
 
 libxvid版  
-ffmpeg -i rtmp://127.0.0.1:8888/live/livestream -c:v libxvid -vtag M4S2 -flags -global_header -b:v 1000k -g 240 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -i rtmp://127.0.0.1:1935/live/livestream -c:v libxvid -vtag M4S2 -flags -global_header -b:v 1000k -g 240 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 mpeg4版  
-ffmpeg -i rtmp://127.0.0.1:8888/live/livestream -c:v mpeg4 -vtag M4S2 -flags +global_header -me_range 128 -b:v 1000k -g 300 -threads 0 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -i rtmp://127.0.0.1:1935/live/livestream -c:v mpeg4 -vtag M4S2 -flags +global_header -me_range 128 -b:v 1000k -g 300 -threads 0 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 ffmpegのbatを起動させるときによく失敗したのですが、  
 interleave  on;をnginx.confに追加したら失敗することが無くなりました
@@ -381,10 +381,10 @@ AXIS AAC Audio Decoder（最新verは4.0.0.0）です
 次はS2MMSHの設定です
 
 ffmpegコマンド直接修正の場合は  
--v error -i rtmp://127.0.0.1:8888/live/livestream -c copy -bsf:v h264_mp4toannexb -f asf_stream -map 0:a -map 0:v -
+-v error -i rtmp://127.0.0.1:1935/live/livestream -c copy -bsf:v h264_mp4toannexb -f asf_stream -map 0:a -map 0:v -
 
 TCP経由（BATファイル）の場合は  
-ffmpeg -stats -v error -i rtmp://127.0.0.1:8888/live/livestream -c copy -bsf:v h264_mp4toannexb -f mpegts -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -stats -v error -i rtmp://127.0.0.1:1935/live/livestream -c copy -bsf:v h264_mp4toannexb -f mpegts -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 次は配信手順の説明です
 
