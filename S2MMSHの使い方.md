@@ -396,6 +396,20 @@ nginxを起動 -> OBSで配信 -> S2MMSHでPULL接続ボタンを押す -> ffmpe
 
 ※Kagamin2の場合はPUSH接続でも出来ます
 
+x264  
+PULL ffmpegコマンド直接修正 Kagamin2でリレー成功  
+PULL TCP経由（BATファイル）  Kagamin2でリレー成功  
+PUSH ffmpegコマンド直接修正 Kagamin2でリレー成功  
+PUSH TCP経由（BATファイル）  Kagamin2でリレー成功
+
+QuickSync  
+PULL ffmpegコマンド直接修正 Kagamin2でリレー失敗  
+PULL TCP経由（BATファイル）  Kagamin2でリレー失敗  
+PUSH ffmpegコマンド直接修正 Kagamin2でリレー成功  
+PUSH TCP経由（BATファイル）  Kagamin2でリレー失敗
+
+Kagamin2はffmpegコマンド直接修正でPUSH配信が無難みたい
+
 データの流れは  
 OBS -> nginx -> ffmpeg -> S2MMSH -> PeercastもしくはKagamin2
 
