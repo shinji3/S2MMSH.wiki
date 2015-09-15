@@ -394,13 +394,8 @@ nginxを起動 -> OBSで配信 -> S2MMSHでPULL接続ボタンを押す -> Peerc
 TCP経由（BATファイル）の配信手順は  
 nginxを起動 -> OBSで配信 -> S2MMSHでPULL接続ボタンを押す -> ffmpegのbatを起動 -> PeercastもしくはKagamin2で配信
 
-※Kagamin2の場合はPUSH接続でも出来ます
-
-x264  
-PULL ffmpegコマンド直接修正 Kagamin2でリレー成功  
-PULL TCP経由（BATファイル）  Kagamin2でリレー成功  
-PUSH ffmpegコマンド直接修正 Kagamin2でリレー成功  
-PUSH TCP経由（BATファイル）  Kagamin2でリレー成功
+※Kagamin2の場合はPUSH接続でも出来ます。  
+Kagamin2の場合はx264にして下さい。QuickSyncだとリレーは無理でした。Nvidia NVENCは未確認。
 
 データの流れは  
 OBS -> nginx -> ffmpeg -> S2MMSH -> PeercastもしくはKagamin2
