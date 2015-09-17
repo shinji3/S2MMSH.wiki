@@ -400,7 +400,15 @@ Kagamin2の場合はx264にして下さい。QuickSyncだとリレーは無理�
 データの流れは  
 OBS -> nginx -> ffmpeg -> S2MMSH -> PeercastもしくはKagamin2
 
-おまけでffmpegだけで配信をするコマンド例  
+おまけ ffmpegだけで配信をするコマンド例
+
+ffmpegコマンド直接修正の配信方法その１は  
+-re -rtbufsize 200M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -preset ultrafast -b:v 1000k -flags -global_header -c:a aac -strict -2 -b:a 128k -f asf_stream -map 0:a -map 0:v -
+
+ffmpegコマンド直接修正の配信方法その２は  
+-re -rtbufsize 200M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -preset ultrafast -b:v 1000k -bsf:v dump_extra -c:a aac -strict -2 -b:a 128k -f asf_stream -map 0:a -map 0:v -
+
+TCP経由（BATファイル）の配信方法は  
 ffmpeg -re -rtbufsize 200M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -preset ultrafast -b:v 1000k -c:a aac -strict -2 -b:a 128k -f mpegts -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 ## DivXで配信する時の設定
