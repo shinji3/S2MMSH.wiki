@@ -135,7 +135,7 @@ Video: mpeg4 (Advanced Simple Profile) (M4S2 / 0x3253344D)
 Video: mpeg4 (Advanced Simple Profile) (xvid / 0x64697678)
 
 実際に再生して見ないと安心できない人は仮想マシンで試して見ましょう※無料です  
-https://www.modern.ie/ja-jp/virtualization-tools
+https://dev.modern.ie/tools/vms/windows/
 
 ## libxvidとmpeg4の違い
 
