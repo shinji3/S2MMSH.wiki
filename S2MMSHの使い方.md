@@ -63,8 +63,10 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 ffmpegのバージョンが高いと-minrateを使うと映像がバグります。ffmpeg-20150402-git-d759844を使いましょう。
 
 -maxrateは最大ビットレートです。-b:vと同じ値を指定します。  
--bufsizeは-maxrateと同じの値を指定します。  
+-bufsizeは-maxrateの2倍の値を指定します。  
 -bufsizeのサイズは小さいほど-maxrateの効果が高くなりますが余り小さいとrc buffer underflowのエラーが起きます。
+
+-btはビットレートの誤差の設定です。-b:vを4で割った値を指定します。
 
 rc buffer underflowのエラーは-bufsizeが足りないエラーです。  
 rc buffer underflowが起こると動画がカクつきますが、WMEもバッファサイズが足りないと動画がカクつくのであまり気にしないで下さい。  
