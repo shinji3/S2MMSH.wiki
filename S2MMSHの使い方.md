@@ -144,24 +144,10 @@ http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpe
 初期設定に書いてある配信設定例はオプションを必要最低限入れたのものです  
 以下の配信設定例はオプションを必要以上入れたものなので参考にして下さい
 
-ブロックノイズが目立つ場合は-last_predに大きい値を指定して下さい。  
--last_predの値が大きければ大きいほど効果が有ります。  
--preme 2もそこそこブロックノイズに効果が有ります。
-
--mbd simpleを使っている時は-mpv_flags +mv0を使うと逆効果です。  
--mbd bitsを使っている時は-mpv_flags +skip_rdを使うと逆効果です。  
--mbd rdか-mbd bitsか-mbd simple -mbcmp 6を使っていない時は-flags +mv4使うと逆効果です。
-
--nrはノイズリダクションで強く掛けるほど必要なビットレートを少なくすることが出来ますが、  
-強く掛け過ぎると動画がボケボケになります。通常使う範囲は0-600まで。
-
 配信設定は下記の例を試してみて下さい。下記の例は作者のオススメ設定です  
 特にこだわりが無ければ作者のオススメ設定をコピるだけでそれなりに綺麗にエンコ出来ます  
 mpeg4は設定できる項目が多いので設定例を複数書いてます  
 設定例の数字が上がるほど軽い設定です。上から順に試しましょう。
-
-libxvid配信設定の例  
-ffmpeg -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -mbd bits -b:v 1000k -g 240 -trellis 1 -me_method full -variance_aq 1 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 mpeg4配信設定の例
 
@@ -195,6 +181,8 @@ ffmpeg -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="�
 設定例10  
 ffmpeg -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 2000k -g 300 -vtag M4S2 -flags +global_header -me_range 128 -me_method epzs -qcomp 0.7 -qblur 0.3 -qsquish 1 -rc_eq "1+(tex/avgTex-1)*qComp" -mpeg_quant 1 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
+libxvid配信設定の例  
+ffmpeg -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -mbd bits -b:v 1000k -g 240 -trellis 1 -me_method full -variance_aq 1 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
 その他のオプション
 
