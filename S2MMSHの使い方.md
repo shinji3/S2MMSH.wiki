@@ -151,6 +151,9 @@ mpeg4は設定できる項目が多いので設定例を複数書いてます
 
 mpeg4配信設定の例
 
+設定例0  
+ffmpeg -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 2000k -g 300 -sc_threshold -20000 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -qcomp 0.7 -qblur 0.3 -qsquish 1 -rc_eq "1+(tex/avgTex-1)*qComp" -mpeg_quant 1 -mbd rd -mpv_flags +skip_rd+qp_rd -last_pred 4 -cmp 2 -subcmp 2 -precmp 2 -dia_size -1 -pre_dia_size -1 -preme 2 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+
 設定例1  
 ffmpeg -rtbufsize 200M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 2000k -g 300 -sc_threshold -20000 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -qcomp 0.7 -qblur 0.3 -qsquish 1 -rc_eq "1+(tex/avgTex-1)*qComp" -mpeg_quant 1 -mbd rd -mpv_flags +skip_rd -last_pred 4 -cmp 2 -subcmp 2 -precmp 2 -dia_size -1 -pre_dia_size -1 -preme 2 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
 
