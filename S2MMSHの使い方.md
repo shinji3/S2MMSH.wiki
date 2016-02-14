@@ -60,7 +60,7 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 
 -maxrateは最大ビットレートです。-b:vと同じ値を指定します。  
 -bufsizeは-maxrateの1倍から2倍の値を指定します。  
--bufsizeのサイズは小さいほど-maxrateの効果が高くなりますが余り小さいとrc buffer underflowのエラーが起きます。
+-bufsizeのサイズは小さいほど-maxrateの効果が高くなりますが、その分画質が悪くなります。
 
 rc buffer underflowのエラーは-bufsizeが足りないエラーです。  
 rc buffer underflowが起こると動画がカクつきますが、WMEもバッファサイズが足りないと動画がカクつくのであまり気にしないで下さい。  
