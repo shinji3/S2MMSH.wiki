@@ -59,7 +59,7 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 -threadsを0にすると(CPUのコア数-1)が指定される。デフォルト値は0。
 
 -maxrateは最大ビットレートです。-b:vと同じ値を指定します。  
--bufsizeは-maxrateの2倍の値を指定します。  
+-bufsizeは-maxrateの1倍から2倍の値を指定します。  
 -bufsizeのサイズは小さいほど-maxrateの効果が高くなりますが余り小さいとrc buffer underflowのエラーが起きます。
 
 rc buffer underflowのエラーは-bufsizeが足りないエラーです。  
