@@ -68,7 +68,7 @@ ffmpegのコマンドに -i の前に -v error を付けるとエラーメッセ
 あと-i の前に-v error -statsを付けると邪魔なPast durationが消えて便利です
 
 ※-maxrateと-bufsizeの例  
--b:v 1000k -maxrate 1000k -bufsize 2000k
+-b:v 1000k -maxrate 1000k -bufsize 1000k
 
 ## 配信の仕方
 
