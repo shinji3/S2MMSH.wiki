@@ -272,7 +272,7 @@ qp=0はロスレス(無劣化)でultrafastはCPU負荷を下げるためです
 
 ffmpegのコマンドは
 
--v error -i rtmp://127.0.0.1:1935/live/livestream -c:v mpeg4 -vtag M4S2 -flags +global_header -me_range 128 -b:v 1000k -g 300 -c:a copy -f asf -map a -map 0:v tcp://127.0.0.1:6665
+-v error -i rtmp://127.0.0.1:1935/live/livestream -c:v mpeg4 -vtag M4S2 -flags +global_header -me_range 128 -b:v 1000k -g 300 -c:a copy -f asf -map a -map v tcp://127.0.0.1:6665
 
 ffmpegを起動させるときによく失敗したのですが、  
 interleave  on;をnginx.confに追加したら失敗することが無くなりました
