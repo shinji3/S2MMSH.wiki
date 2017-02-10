@@ -12,37 +12,15 @@ http://ffmpeg.zeranoe.com/builds/win32/
 64bit版  
 http://ffmpeg.zeranoe.com/builds/win64/
 
-最新のffmpegはmpeg4の配信で-minrateを使うとバグるのとlibxvidの配信がWMP11以下で再生できないので最新のバージョンでは無く下のURLの古いバージョンをお使いください。  
-32bit版  
-http://ffmpeg.zeranoe.com/builds/win32/static/ffmpeg-20150402-git-d759844-win32-static.7z  
-64bit版  
-http://ffmpeg.zeranoe.com/builds/win64/static/ffmpeg-20150402-git-d759844-win64-static.7z
-
 SCFFはココからダウンロードをして下さい※デスクトップをキャプチャする場合  
 https://github.com/Alalf/SCFF-DirectShow-Filter
 
 ## 初期設定
 
-ffmpegパスの右側にある参照ボタンを押してffmpeg.exeを指定して下さい  
-入力ストリームをtcp://127.0.0.1:6665?listenにして下さい。配信ポートを8080にして下さい
-ffmpegのbatファイルを作成して下のようなコマンドを書き込んで下さい
+ffmpegパスの右側にある参照ボタンを押してffmpeg.exeを指定して配信ポートを8080にして下さい  
+上級者向けのタブにあるffmpegコマンド直接修正で下のようなコマンドを書き込んで下さい
 
-libxvid版  
-ffmpeg -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header -b:v 1000k -g 240 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
-
-mpeg4版  
-ffmpeg -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header -me_range 128 -b:v 1000k -g 300 -threads 0 -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
-
-※最新のffmpegのバグ回避のための設定  
-上の「必要なものをダウンロード」から最新のffmpegとffmpeg-20150402-git-d759844をダウンロード  
-tcp経由の配信の場合は  
-S2MMSHのffmpegパスはffmpeg-20150402-git-d759844を使う  
-ffmpegのbatは最新のffmpegを使う
-
-ffmpeg直接修正経由の配信の場合は  
-S2MMSHのffmpegパスは最新のffmpegを使う
-
-最新のffmpegを使っても-minrateを指定しても映像が変にならなかったら成功
+-v error -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -vtag M4S2 -flags +global_header -me_range 128 -b:v 1000k -g 300 -threads 0 -c:a libmp3lame -q:a 6 -f asf_stream -
 
 ※動画デバイスと音声デバイスは自分にあったものを入力して下さい  
 ffmpegで使えるデバイスの一覧を出力させるコマンドです  
@@ -52,7 +30,7 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 -framerateは入力フレームレートで-rは出力フレームレートです。
 
 ※動画のビットレートの指定方法  
--b:vは平均ビットレートを指定します。minrateと-maxrateと-bufsizeはmpeg4のみ使えます。  
+-b:vは平均ビットレートを指定します  
 -gはキーフレームの間隔です。フレームレートの10倍が目安です。例えば30fpsなら-gは300
 
 -threadsはスレッド数で(CPUのコア数+α)を指定するとエンコードを高速化できる。  
@@ -62,50 +40,33 @@ ffmpeg -list_devices true -f dshow -i dummy 2> dshow.txt
 -bufsizeは-maxrateの1倍から2倍の値を指定します。  
 -bufsizeのサイズは小さいほど-maxrateの効果が高くなりますが、その分画質が悪くなります。
 
-rc buffer underflowのエラーは-bufsizeが足りないエラーです。  
-rc buffer underflowが起こると動画がカクつきますが、WMEもバッファサイズが足りないと動画がカクつくのであまり気にしないで下さい。  
-ffmpegのコマンドに -i の前に -v error を付けるとエラーメッセージだけ表示されるので rc buffer underflow のエラーが起きているか分かりやすいと思います  
-あと-i の前に-v error -statsを付けると邪魔なPast durationが消えて便利です
-
 ※-maxrateと-bufsizeの例  
 -b:v 1000k -maxrate 1000k -bufsize 1000k
 
 ## 配信の仕方
 
-S2MMSHのPULL接続ボタンを押した後にffmpegのコマンドが書いたbatを動かして下さい    
+S2MMSHのPULL接続ボタンを押して配信して下さい  
 あとは http://localhost:8080/ のURLを使ってPeerCastでWMV配信が出来ます
 
 ## 注意する点
 
-上級者向けのタブにあるffmpegコマンド直接修正はお勧めしません  
-理由はちゃんとフレームレートが出ているか確認出来ないのと、  
-ffmpegをキーボードのQで終了出来ないのでDirectShowが開放できないためです  
-それとlibxvidはtcp経由でしかWMP11以下でも再生できる配信が出来ません
+上級者向けのタブにあるffmpegコマンド直接修正で配信して下さい
+tcp://127.0.0.1:6665経由で配信をしないで下さい  
+理由はffmpegコマンド直接修正じゃないとヘッダーが壊れてKagamin2でリレーできないからです。  
 
-### ffmpegで以下のコマンドは必ず入れること
+### ffmpegでmpeg4の配信の場合は以下のコマンドは必ず入れること
 入れないと再生出来ないことが有ります
 
-libxvidの場合  
--vtag M4S2 -flags -global_header
-
-mpeg4の場合  
 -vtag M4S2 -flags +global_header -me_range 128
 
-WMP11以下で画面のチラつきを無くすには  
-mpeg4の場合は-me_range 128を入れます。  
-libxvidの場合はチラつくのは仕方がないと諦めましょう。
+WMP11以下で画面がバグるのを無くすには-me_range 128を入れます。  
 
-### ffmpegで以下のコマンドは必ず入れないこと
+### ffmpegでmpeg4の配信の場合は以下のコマンドは必ず入れないこと
 入れると(Advanced Simple Profile)になりWMP11以下で再生出来ないです
 
-libxvidの場合  
-Bフレーム(-bf 2)とQpel(-flags +qpel)と  
-GMC(-flags +gmcか-gmc 1)とMPEG Quantization(-mpeg_quant 1)
+Bフレーム(-bf)とQpel(-flags +qpel)
 
-mpeg4の場合  
-Bフレーム(-bf 16 -b_strategy 1 -thread_type -slice)とQpel(-flags +qpel)
-
-mpeg4の場合はGMC(-flags +gmc)が使えますが
+mpeg4の配信の場合はGMC(-flags +gmc)が使えますが  
 使うと再生が重くなり画質も悪くなる場合が多いのでオススメしません
 
 ## WMP11以下(XPとVista)で再生可能か確認する方法
@@ -123,13 +84,6 @@ Video: mpeg4 (Advanced Simple Profile) (xvid / 0x64697678)
 
 実際に再生して見ないと安心できない人は仮想マシンで試して見ましょう※無料です  
 https://dev.modern.ie/tools/vms/windows/
-
-## libxvidとmpeg4の違い
-
-mpeg4を使って下さい。libxvidはレートコントロールが出来ないので配信に使うのは難しいです  
-mpeg4はマルチスレッドなのでシングルスレッドのlibxvidよりも速いです  
-mpeg4はlibxvidよりもffmpegが強制終了しにくいです  
-mpeg4はWMP11以下でも映像がチラつきません
 
 ## 最適な解像度について
 
@@ -152,40 +106,37 @@ mpeg4は設定できる項目が多いので設定例を複数書いてます
 mpeg4配信設定の例
 
 設定例0  
-ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -qcomp 0.6 -qdiff 6 -i_qfactor -0.6 -rc_eq "1+(tex/avgTex-1)*qComp" -mpeg_quant 1 -mbd rd -mpv_flags +naq+skip_rd+qp_rd -last_pred 5 -cmp 2 -subcmp 2 -precmp 2 -dia_size -1 -pre_dia_size -1 -preme 2 -lumi_mask 0.3 -dark_mask 0.3 -tcplx_mask 0.1 -scplx_mask 0.3 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -mpeg_quant 1 -mbd rd -mpv_flags +naq+skip_rd+qp_rd -last_pred 5 -cmp 2 -subcmp 2 -precmp 2 -dia_size -1 -pre_dia_size -1 -preme 2 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -q:a 6 -f asf -map a -map v tcp://127.0.0.1:6665
 
 設定例1  
-ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -qcomp 0.6 -qdiff 6 -i_qfactor -0.6 -rc_eq "1+(tex/avgTex-1)*qComp" -mpeg_quant 1 -mbd rd -mpv_flags +skip_rd -last_pred 5 -cmp 2 -subcmp 2 -precmp 2 -dia_size -1 -pre_dia_size -1 -preme 2 -lumi_mask 0.3 -dark_mask 0.3 -tcplx_mask 0.1 -scplx_mask 0.3 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -mpeg_quant 1 -mbd rd -mpv_flags +skip_rd -last_pred 5 -cmp 2 -subcmp 2 -precmp 2 -dia_size -1 -pre_dia_size -1 -preme 2 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -q:a 6 -f asf -map a -map v tcp://127.0.0.1:6665
 
 設定例2  
-ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -qcomp 0.6 -qdiff 6 -i_qfactor -0.6 -rc_eq "1+(tex/avgTex-1)*qComp" -mpeg_quant 1 -mbd rd -mpv_flags +skip_rd -last_pred 5 -cmp 2 -subcmp 2 -dia_size -1 -preme 2 -lumi_mask 0.3 -dark_mask 0.3 -tcplx_mask 0.1 -scplx_mask 0.3 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -mpeg_quant 1 -mbd rd -mpv_flags +skip_rd -last_pred 5 -cmp 2 -subcmp 2 -dia_size -1 -preme 2 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -q:a 6 -f asf -map a -map v tcp://127.0.0.1:6665
 
 設定例3  
-ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -qcomp 0.6 -qdiff 6 -i_qfactor -0.6 -rc_eq "1+(tex/avgTex-1)*qComp" -mpeg_quant 1 -mbd rd -mpv_flags +skip_rd -last_pred 5 -subcmp 2 -dia_size -1 -preme 2 -lumi_mask 0.3 -dark_mask 0.3 -tcplx_mask 0.1 -scplx_mask 0.3 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+mv4+aic -me_range 128 -me_method epzs -mpeg_quant 1 -mbd rd -mpv_flags +skip_rd -last_pred 5 -subcmp 2 -dia_size -1 -preme 2 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -q:a 6 -f asf -map a -map v tcp://127.0.0.1:6665
 
 設定例4  
-ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+aic -me_range 128 -me_method epzs -qcomp 0.6 -qdiff 6 -i_qfactor -0.6 -rc_eq "1+(tex/avgTex-1)*qComp" -mpeg_quant 1 -mbd rd -mpv_flags +skip_rd -last_pred 5 -subcmp 2 -dia_size -1 -preme 2 -lumi_mask 0.3 -dark_mask 0.3 -tcplx_mask 0.1 -scplx_mask 0.3 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+aic -me_range 128 -me_method epzs -mpeg_quant 1 -mbd rd -mpv_flags +skip_rd -last_pred 5 -subcmp 2 -dia_size -1 -preme 2 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -q:a 6 -f asf -map a -map v tcp://127.0.0.1:6665
 
 設定例5  
-ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+aic -me_range 128 -me_method epzs -qcomp 0.6 -qdiff 6 -i_qfactor -0.6 -rc_eq "1+(tex/avgTex-1)*qComp" -mpeg_quant 1 -mbd rd -mpv_flags +skip_rd -last_pred 5 -subcmp 2 -dia_size -1 -lumi_mask 0.3 -dark_mask 0.3 -tcplx_mask 0.1 -scplx_mask 0.3 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+aic -me_range 128 -me_method epzs -mpeg_quant 1 -mbd rd -mpv_flags +skip_rd -last_pred 5 -subcmp 2 -dia_size -1 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -q:a 6 -f asf -map a -map v tcp://127.0.0.1:6665
 
 設定例6  
-ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+aic -me_range 128 -me_method epzs -qcomp 0.6 -qdiff 6 -i_qfactor -0.6 -rc_eq "1+(tex/avgTex-1)*qComp" -mpeg_quant 1 -mbd rd -mpv_flags +skip_rd -last_pred 5 -subcmp 2 -lumi_mask 0.3 -dark_mask 0.3 -tcplx_mask 0.1 -scplx_mask 0.3 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+aic -me_range 128 -me_method epzs -mpeg_quant 1 -mbd rd -mpv_flags +skip_rd -last_pred 5 -subcmp 2 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -q:a 6 -f asf -map a -map v tcp://127.0.0.1:6665
 
 設定例7  
-ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+aic -me_range 128 -me_method epzs -qcomp 0.6 -qdiff 6 -i_qfactor -0.6 -rc_eq "1+(tex/avgTex-1)*qComp" -mpeg_quant 0 -mbd rd -subcmp 2 -lumi_mask 0.3 -dark_mask 0.3 -tcplx_mask 0.1 -scplx_mask 0.3 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+aic -me_range 128 -me_method epzs -mpeg_quant 0 -mbd rd -subcmp 2 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -q:a 6 -f asf -map a -map v tcp://127.0.0.1:6665
 
 設定例8  
-ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+aic -me_range 128 -me_method epzs -qcomp 0.6 -qdiff 6 -i_qfactor -0.6 -rc_eq "1+(tex/avgTex-1)*qComp" -mpeg_quant 0 -mbd rd -lumi_mask 0.3 -dark_mask 0.3 -tcplx_mask 0.1 -scplx_mask 0.3 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header+aic -me_range 128 -me_method epzs -mpeg_quant 0 -mbd rd -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -q:a 6 -f asf -map a -map v tcp://127.0.0.1:6665
 
 設定例9  
-ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header -me_range 128 -me_method epzs -qcomp 0.6 -qdiff 6 -i_qfactor -0.6 -rc_eq "1+(tex/avgTex-1)*qComp" -mpeg_quant 0 -mbd rd -lumi_mask 0.3 -dark_mask 0.3 -tcplx_mask 0.1 -scplx_mask 0.3 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header -me_range 128 -me_method epzs -mpeg_quant 0 -mbd rd -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -q:a 6 -f asf -map a -map v tcp://127.0.0.1:6665
 
 設定例10  
-ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header -me_range 128 -me_method epzs -qcomp 0.6 -qdiff 6 -i_qfactor -0.6 -rc_eq "1+(tex/avgTex-1)*qComp" -mpeg_quant 0 -lumi_mask 0.3 -dark_mask 0.3 -tcplx_mask 0.1 -scplx_mask 0.3 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
-
-libxvid配信設定の例  
-ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libxvid -vtag M4S2 -flags -global_header+mv4+aic -mbd bits -b:v 1000k -g 240 -trellis 1 -me_method full -variance_aq 1 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -abr 1 -b:a 128k -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v mpeg4 -b:v 1000k -maxrate 1000k -bufsize 1000k -g 300 -vtag M4S2 -flags +global_header -me_range 128 -me_method epzs -mpeg_quant 0 -threads 0 -sws_flags lanczos+accurate_rnd -s 640x480 -r ntsc -c:a libmp3lame -q:a 6 -f asf -map a -map v tcp://127.0.0.1:6665
 
 その他のオプション
 
@@ -210,24 +161,17 @@ ffmpeg -rtbufsize 100M -f dshow -video_size 640x480 -framerate ntsc -i video="�
 TCP経由じゃなくて上級者向け設定（ffmpegコマンド直接修正）経由でやらないとKagamin2の最新版(v2.1.15)で配信できないようです  
 なので、なんでも実況Vで配信したい方はmpeg4で上級者向け設定（ffmpegコマンド直接修正）経由で配信をして下さい
 
-Kagamin2の旧版(v1.3.8)かKagamin2DER(Ver2/1.3.85)だとTCP経由の配信でも配信できるみたいです  
-Kagamin2DERはKagamin2の旧版の改造版なのでKagamin2DERをお勧めします
-
-Kagamin2DERはココからダウンロードをして下さい  
-http://gate-keeper.jp/trafficlog/file/Kagamin2_1815_GK_rev2.zip
-
 PUSH配信する時にサーバーがKagamin2の場合は音声ストリームがコンテナの先頭にこないとうまくリレーされないため、
-上手くいかない場合はffmpegコマンドのオプションに「-map 0:a -map 0:v」を指定するとよい。（音声のストリーム位置を先頭にするオプション）
+上手くいかない場合はffmpegコマンドのオプションに「-map a -map v」を指定するとよい。（音声のストリーム位置を先頭にするオプション）
 
 ## 参考になるコマンドとURL
 
 ffmpegのエンコーダーのドキュメントを出力させる方法  
 ffmpeg -h encoder=mpeg4 > mpeg4.txt  
-ffmpeg -h encoder=libxvid > libxvid.txt  
 ffmpeg -h encoder=libmp3lame > libmp3lame.txt
 
-libxvidのオプションはここを参考にして下さい。※mpeg4でも使えるオプションが有ります  
-https://www.ffmpeg.org/ffmpeg-codecs.html#libxvid
+mpeg4のオプションはここを参考にして下さい  
+https://www.ffmpeg.org/ffmpeg-codecs.html#Codec-Options
 
 libmp3lameのオプションはここを参考にして下さい  
 https://www.ffmpeg.org/ffmpeg-codecs.html#libmp3lame-1
@@ -326,15 +270,11 @@ qp=0はロスレス(無劣化)でultrafastはCPU負荷を下げるためです
 ロスレスはhighプロファイルしかサポートしてないみたいです  
 画質よりもCPU負荷を下げたい場合はQuick SyncかNvidia NVENCを使用して下さい
 
-ffmpegのコマンドのbatファイルの中身は
+ffmpegのコマンドは
 
-libxvid版  
-ffmpeg -i rtmp://127.0.0.1:1935/live/livestream -c:v libxvid -vtag M4S2 -flags -global_header -b:v 1000k -g 240 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
+-v error -i rtmp://127.0.0.1:1935/live/livestream -c:v mpeg4 -vtag M4S2 -flags +global_header -me_range 128 -b:v 1000k -g 300 -c:a copy -f asf -map a -map 0:v tcp://127.0.0.1:6665
 
-mpeg4版  
-ffmpeg -i rtmp://127.0.0.1:1935/live/livestream -c:v mpeg4 -vtag M4S2 -flags +global_header -me_range 128 -b:v 1000k -g 300 -threads 0 -c:a copy -f asf -map 0:a -map 0:v tcp://127.0.0.1:6665
-
-ffmpegのbatを起動させるときによく失敗したのですが、  
+ffmpegを起動させるときによく失敗したのですが、  
 interleave  on;をnginx.confに追加したら失敗することが無くなりました
 
 配信手順は  
@@ -359,10 +299,7 @@ AXIS AAC Audio Decoder（最新verは4.0.0.0）です
 次はS2MMSHの設定です
 
 ffmpegコマンド直接修正の場合は  
--v error -i rtmp://127.0.0.1:1935/live/livestream -c copy -bsf:v h264_mp4toannexb -f asf_stream -map 0:a -map 0:v -
-
-TCP経由（BATファイル）の場合は  
-ffmpeg -stats -v error -i rtmp://127.0.0.1:1935/live/livestream -c copy -bsf:v h264_mp4toannexb -f mpegts -map 0:a -map 0:v tcp://127.0.0.1:6665
+-v error -i rtmp://127.0.0.1:1935/live/livestream -c copy -bsf:v h264_mp4toannexb -f asf_stream -map a -map v -
 
 次は配信手順の説明です
 
@@ -381,13 +318,7 @@ OBS -> nginx -> ffmpeg -> S2MMSH -> PeercastもしくはKagamin2
 おまけ ffmpegだけで配信をするコマンド例
 
 ffmpegコマンド直接修正の配信方法その１は  
--rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -preset ultrafast -b:v 1000k -flags -global_header -c:a aac -strict -2 -b:a 128k -f asf_stream -map 0:a -map 0:v -
-
-ffmpegコマンド直接修正の配信方法その２は  
--rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -preset ultrafast -b:v 1000k -bsf:v dump_extra -c:a aac -strict -2 -b:a 128k -f asf_stream -map 0:a -map 0:v -
-
-TCP経由（BATファイル）の配信方法は  
-ffmpeg -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -preset ultrafast -b:v 1000k -c:a aac -strict -2 -b:a 128k -f mpegts -map 0:a -map 0:v tcp://127.0.0.1:6665
+-rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264 -preset ultrafast -b:v 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v -
 
 ## DivXで配信する時の設定
 DivXとMP3のWMV配信に成功しましたのでやり方をメモ  
