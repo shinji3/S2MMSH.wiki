@@ -167,9 +167,6 @@ https://www.ffmpeg.org/ffmpeg-codecs.html#Codec-Options
 libmp3lameのオプションはここを参考にして下さい  
 https://www.ffmpeg.org/ffmpeg-codecs.html#libmp3lame-1
 
--vfのオプションはここを参考にして下さい  
-https://ffmpeg.org/ffmpeg-filters.html
-
 ## OBSで配信する時の設定
 
 S2MMSHでOBSを使ってWMV配信をする使い方をする人が多いそうです  
