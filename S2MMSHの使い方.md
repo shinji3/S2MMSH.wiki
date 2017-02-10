@@ -3,10 +3,10 @@
 S2MMSHはココからダウンロードをして下さい  
 https://github.com/shinji3/S2MMSH/releases
 
-ffmpegはココからダウンロードをして下さい※最新のffmpegでは無くffmpeg-20150402-git-d759844をお使いください  
+ffmpegはココからダウンロードをして下さい  
 http://ffmpeg.zeranoe.com/builds/
 
-ffmpegの古いバージョンはココからダウンロードをして下さい※最新のffmpegでは無くffmpeg-20150402-git-d759844をお使いください  
+ffmpegの古いバージョンはココからダウンロードをして下さい  
 32bit版  
 http://ffmpeg.zeranoe.com/builds/win32/  
 64bit版  
