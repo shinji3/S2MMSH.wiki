@@ -93,7 +93,7 @@ https://lunatilia.wordpress.com/knowledge/dtv/
 16の倍数を推奨する理由は下記にURLを参照  
 http://www.wikihouse.com/htumenc/index.php?cmd=read&page=Doc%2Fmenc-feat-dvd-mpeg4#df8b8b84
 
-あとmpeg4は解像度を高くするとブロックノイズが出やすいのでSD以上の解像度を止めときましょう  
+あとmpeg4は解像度を高くするとブロックノイズが出やすいのでSD以上の解像度は止めときましょう  
 4:3なら640x480、16:9なら768x432の解像度がオススメです
 
 ## 配信設定の例
