@@ -302,7 +302,7 @@ OBS -> nginx -> ffmpeg -> S2MMSH -> PeercastもしくはKagamin2
 おまけ ffmpegだけで配信をするコマンド例
 
 ffmpegコマンド直接修正の配信方法その１は  
--v error -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264　-vtag H264 -x264-params repeat-headers=1 -preset ultrafast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v -
+-v error -rtbufsize 100M -f dshow -framerate ntsc -i video="動画デバイス":audio="音声デバイス" -c:v libx264　-vtag H264 -flags +loop-global_header -preset ultrafast -b:v 1000k -maxrate 1000k -bufsize 1000k -c:a aac -b:a 128k -f asf_stream -map a -map v -
 
 ## DivXで配信する時の設定
 DivXとMP3のWMV配信に成功しましたのでやり方をメモ  
